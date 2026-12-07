@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite EnergyIntel and attribute the Petrobras 3W dataset and paper when using the data."
+title: EnergyIntel
+version: 0.1.0
+type: software
+authors:
+  - name: EnergyIntel contributors
+license: MIT
+references:
+  - type: dataset
+    title: 3W Dataset 2.0.0
+    authors:
+      - name: Petrobras
+    doi: 10.6084/m9.figshare.29205836.v1
+    url: https://github.com/petrobras/3W
+    version: 2.0.0

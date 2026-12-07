@@ -1,0 +1,11 @@
+/.venv/
+/.uv-cache/
+/.pytest_cache/
+__pycache__/
+*.egg-info/
+/.ipynb_checkpoints/
+/data/
+/results/
+/.env
+/.env.*
+*.tmp
