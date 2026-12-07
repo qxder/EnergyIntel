@@ -1,0 +1,20 @@
+event,event_name,source,instances
+0,Normal Operation,real,594
+1,Abrupt Increase of BSW,drawn,10
+1,Abrupt Increase of BSW,real,4
+1,Abrupt Increase of BSW,simulated,114
+2,Spurious Closure of DHSV,real,22
+2,Spurious Closure of DHSV,simulated,16
+3,Severe Slugging,real,32
+3,Severe Slugging,simulated,74
+4,Flow Instability,real,343
+5,Rapid Productivity Loss,real,11
+5,Rapid Productivity Loss,simulated,439
+6,Quick Restriction in PCK,real,6
+6,Quick Restriction in PCK,simulated,215
+7,Scaling in PCK,drawn,10
+7,Scaling in PCK,real,36
+8,Hydrate in Production Line,real,14
+8,Hydrate in Production Line,simulated,81
+9,Hydrate in Service Line,real,57
+9,Hydrate in Service Line,simulated,150

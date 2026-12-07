@@ -6,6 +6,9 @@ __pycache__/
 /.ipynb_checkpoints/
 /data/
 /results/
+/reports/data-audit.json
+/reports/data-audit-available.json
+/reports/data-audit-available.md
 /.env
 /.env.*
 *.tmp

@@ -3,20 +3,19 @@
 import hashlib
 from collections import Counter, defaultdict
 from itertools import combinations
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-from energyintel.data import COMMIT, VERSION, checksum, git_tree, identity, read_config, write_json
+from energyintel.data import (COMMIT, SAMPLES, VERSION, checksum, git_tree, identity,
+                              invalid_sensor, read_config, write_json)
 
 
 def local_inventory(root, scope):
     tree = git_tree(root)
     expected = {path: oid for path, oid in tree.items() if path.endswith(".parquet")}
     if scope == "sample":
-        from energyintel.data import SAMPLES
         paths = SAMPLES
     else:
         paths = [path for path in expected if (root / path).is_file()]
@@ -42,12 +41,7 @@ def variable_summary(values, definitions):
         valid = array[np.isfinite(array)]
         low = float(valid.min()) if valid.size else None
         high = float(valid.max()) if valid.size else None
-        if name.startswith("ESTADO-"):
-            domain = np.count_nonzero(~np.isin(valid, [0, 0.5, 1]))
-        elif definitions[name].endswith("[%]"):
-            domain = np.count_nonzero((valid < 0) | (valid > 100))
-        else:
-            domain = 0
+        domain = np.count_nonzero(invalid_sensor(name, array))
         stats[name] = {"missing": int(np.isnan(array).sum()), "infinite": int(np.isinf(array).sum()),
                        "outside_declared_domain": int(domain), "finite": int(valid.size),
                        "constant": bool(valid.size and low == high),
@@ -141,8 +135,9 @@ def write_summary(report, output):
                      )) + " |")
     lines += ["", "阶段比例的分母是各范围的全部观测，包括未标注记录。事件文件目录、"
               "逐点 class 与工况 state 各自保留。审计逐文件读取并校验哈希，保留原始行。"
-              "测量域只对官方提供离散取值的阀门状态和开度百分比实施范围检查。", "",
-              "| 变量 | 缺失 | 非有限 | 超出声明域 | 恒定实例 |",
+              "测量域检查使用官方阀门离散值与开度单位。压力绝对值超过 10¹² Pa 或温度低于绝对零度、"
+              "高于 100,000 °C 的记录标记为粗筛异常，保留在原始审计。", "",
+              "| 变量 | 缺失 | 非有限 | 域外或粗筛异常 | 恒定实例 |",
               "|---|---:|---:|---:|---:|"]
     for name, stats in summary["sensors"].items():
         lines.append(f"| {name} | {stats['missing_share']:.2%} | {stats['infinite']:,} | "

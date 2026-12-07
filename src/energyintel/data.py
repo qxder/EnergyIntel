@@ -8,8 +8,10 @@ import json
 import os
 import re
 import subprocess
+import tarfile
 import tempfile
 import urllib.request
+import zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -17,6 +19,7 @@ from pathlib import Path
 
 import pyarrow as pa
 import pyarrow.parquet as pq
+import numpy as np
 
 
 UPSTREAM = "https://github.com/petrobras/3W.git"
@@ -128,26 +131,44 @@ def checksum(content):
             hashlib.sha256(content).hexdigest())
 
 
-def fetch_files(root, tree, paths, full):
+def invalid_sensor(name, values):
+    """Flag documented valve-domain violations and gross pressure/temperature artifacts."""
+    valid = np.isfinite(values)
+    if name.startswith("ESTADO-"):
+        return valid & ~np.isin(values, [0, 0.5, 1])
+    if name.startswith("ABER-"):
+        return valid & ((values < 0) | (values > 100))
+    if name.startswith("P-") or name == "PT-P":
+        return valid & (np.abs(values) > 1e12)
+    if name.startswith("T-"):
+        return valid & ((values < -273.15) | (values > 1e5))
+    return np.zeros(len(values), dtype=bool)
+
+
+def store_blob(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        stream.write(content)
+    temp = Path(stream.name)
+    try:
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def fetch_files(root, tree, paths, full, workers):
     def fetch(name):
         path = root / name
         content = path.read_bytes() if path.exists() else b""
         oid = tree[name]
         if checksum(content)[0] != oid:
             content = download_blob(name, oid, full)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-                stream.write(content)
-            temp = Path(stream.name)
-            try:
-                temp.replace(path)
-            finally:
-                temp.unlink(missing_ok=True)
+            store_blob(path, content)
         return {"path": name, "git_blob": oid, "sha256": checksum(content)[1],
                 "bytes": len(content)}
 
     files, failures = [], {}
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         pending = {pool.submit(fetch, name): name for name in paths}
         for job in as_completed(pending):
             try:
@@ -183,11 +204,49 @@ def download_blob(name, oid, full):
     raise OSError(" | ".join(errors))
 
 
-def download(root, full=False):
+def unpack_archive(root, archive, tree, paths):
+    """Import only requested paths whose bytes match the pinned Git tree."""
+    metadata_roots = {Path(name).name: name for name in METADATA if name.startswith("dataset/")}
+    allowed = set(paths)
+
+    def import_entry(name, read):
+        parts = name.replace("\\", "/").split("/")
+        candidates = ["/".join(parts[index:]) for index in range(len(parts))]
+        if len(parts) >= 2 and parts[-2].isdigit():
+            candidates.append("dataset/" + "/".join(parts[-2:]))
+        if parts[-1] in metadata_roots:
+            candidates.append(metadata_roots[parts[-1]])
+        for candidate in candidates:
+            if candidate in allowed:
+                target = root / candidate
+                if target.is_file() and checksum(target.read_bytes())[0] == tree[candidate]:
+                    continue
+                content = read()
+                if checksum(content)[0] == tree[candidate]:
+                    store_blob(target, content)
+                    return
+
+    if zipfile.is_zipfile(archive):
+        with zipfile.ZipFile(archive) as package:
+            for entry in package.infolist():
+                if not entry.is_dir():
+                    import_entry(entry.filename, lambda: package.read(entry))
+    else:
+        with tarfile.open(archive, "r|*") as package:
+            for entry in package:
+                if entry.isfile():
+                    with package.extractfile(entry) as stream:
+                        import_entry(entry.name, stream.read)
+
+
+def download(root, full=False, workers=12, archive=None):
     tree = git_tree(root)
     instances = [name for name in tree if name.endswith(".parquet")]
     paths = instances if full else SAMPLES
-    files = fetch_files(root, tree, [*METADATA, *paths], full)
+    paths = [*METADATA, *paths]
+    if archive:
+        unpack_archive(root, archive, tree, paths)
+    files = fetch_files(root, tree, paths, full, workers)
     read_config(root)
     result = {
         "version": VERSION, "upstream_commit": COMMIT, "upstream": UPSTREAM,

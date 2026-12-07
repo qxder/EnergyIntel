@@ -1,0 +1,6 @@
+event,event_name,source,instances
+0,Normal Operation,real,1
+1,Abrupt Increase of BSW,drawn,1
+2,Spurious Closure of DHSV,real,1
+4,Flow Instability,real,1
+6,Quick Restriction in PCK,simulated,1

@@ -18,3 +18,10 @@ $env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
 uv sync --locked --python 3.12
 uv run --locked energyintel data download --full
 ```
+
+## Phase 1 和特征准备
+
+- 通过 GitHub 官方固定快照导入全部 2,228 个 Parquet。原始 Parquet 合计 1,873,131,359 字节，共 76,587,318 条观测。已扫描 1,119 个真实、1,089 个模拟、20 个人工实例。按文件名实读共 40 口匿名井。
+- 全量数据质量报告见 [data-audit.md](reports/data-audit.md)，逐实例 JSON 在 `reports/data-audit.json`。已执行完整库存 SQL 查询，样本 Notebook 含实读图表和代码输出。
+- 真实井划分为训练 24、验证 8、测试 8 口，固定清单在 `data/processed/4d35559712bfbbca/split.json`。六个基线共用此划分，井、实例和输入序列指纹的分区交集均为空。
+- Phase 0 本地提交为 `99107a5`。特征准备与 14 项无数据集依赖的测试已通过。
