@@ -12,15 +12,15 @@ import pyarrow.parquet as pq
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from energyintel.data import VERSION, read_config, write_json
+from energyintel.data import VERSION, invalid_sensor, read_config, write_json
 
 
 def load_results(run, metrics):
     info = json.loads((run / "run.json").read_text(encoding="utf-8"))
-    records = [json.loads(file.read_text(encoding="utf-8")) for file in sorted(metrics.glob("[0-9]*.json"))]
+    records = [json.loads(file.read_text(encoding="utf-8")) for file in metrics.glob("[0-9]*.json")]
     if not records:
         raise ValueError("No held-out metrics. Run evaluate before report.")
-    return info, records
+    return info, sorted(records, key=lambda row: (row["length_seconds"], row["model"]))
 
 
 def export_comparison(records, output, sql_dir):
@@ -55,6 +55,7 @@ def plot_research(records, selected, root, metrics, predictions, figures):
     axes[0].legend(fontsize=7)
     for ax in axes:
         ax.grid(alpha=0.2)
+        ax.set_xticks(sorted(frame["window_seconds"].unique()))
     fig.tight_layout()
     fig.savefig(figures / "baseline-window-comparison.png", dpi=150)
     plt.close(fig)
@@ -66,33 +67,44 @@ def plot_research(records, selected, root, metrics, predictions, figures):
     cases.sort(key=lambda x: x["delay_seconds"])
     case = cases[len(cases) // 2]
     predictions = pd.read_parquet(predictions / f"{tag}.parquet", filters=[("instance", "=", case["instance"])])
-    raw = pq.read_table(root / case["instance"], columns=["timestamp", "class", "P-TPT", "T-TPT"])
+    _, phases, definitions = read_config(root)
+    candidates = [name for name in definitions if name.startswith(("P-", "T-"))]
+    raw = pq.read_table(root / case["instance"], columns=["timestamp", "class", *candidates])
     raw = raw.to_pandas(ignore_metadata=True)
-    _, phases, _ = read_config(root)
     onset = pd.Timestamp(case["onset"])
     first = pd.Timestamp(case["first_valid_alarm"])
     left, right = onset - pd.Timedelta(minutes=20), first + pd.Timedelta(minutes=20)
-    raw = raw[raw["timestamp"].between(left, right)]
+    raw = raw[raw["timestamp"].between(left, right)].copy()
     scores = predictions[predictions["timestamp"].between(left, right)]
-    fig, axes = plt.subplots(4, 1, figsize=(10, 8), sharex=True)
-    axes[0].plot(raw["timestamp"], raw["P-TPT"] / 1e6, color="#2d5776")
-    axes[0].set_ylabel("P-TPT (MPa)")
-    axes[1].plot(raw["timestamp"], raw["T-TPT"], color="#2d5776")
-    axes[1].set_ylabel("T-TPT (°C)")
-    axes[2].plot(scores["timestamp"], scores["score"], color="#2d5776", label="Model score")
-    axes[2].axhline(selected["threshold"], color="#ad6637", linestyle="--", label="Validation threshold")
-    axes[2].scatter(scores.loc[scores["alarm"], "timestamp"], scores.loc[scores["alarm"], "score"],
-                    color="#a13428", s=9, label="Active alarm")
-    axes[2].set_ylabel("Anomaly score")
-    axes[2].legend(loc="upper left", fontsize=8)
+    for name in candidates:
+        raw[name] = raw[name].mask(invalid_sensor(name, raw[name].to_numpy()))
+    pressure = [name for name in candidates if name.startswith("P-") and raw[name].nunique() > 1]
+    temperature = [name for name in candidates if name.startswith("T-") and raw[name].nunique() > 1]
+    sensors = sorted(pressure, key=lambda name: (name != "P-TPT", -raw[name].count()))[:1]
+    sensors += sorted(temperature, key=lambda name: (name != "T-TPT", -raw[name].count()))[:1]
+    fig, axes = plt.subplots(len(sensors) + 2, 1, figsize=(10, 4 + 2 * len(sensors)), sharex=True)
+    for axis, sensor in zip(axes, sensors):
+        pressure_unit = sensor.startswith("P-")
+        axis.plot(raw["timestamp"], raw[sensor] / 1e6 if pressure_unit else raw[sensor], color="#2d5776")
+        axis.set_ylabel(f"{sensor} ({'MPa' if pressure_unit else '°C'})")
+    score_ax, label_ax = axes[-2:]
+    score_ax.plot(scores["timestamp"], scores["score"], color="#2d5776", label="Model score")
+    score_ax.axhline(selected["threshold"], color="#ad6637", linestyle="--", label="Validation threshold")
+    score_ax.scatter(scores.loc[scores["alarm"], "timestamp"], scores.loc[scores["alarm"], "score"],
+                     color="#a13428", s=9, label="Active alarm")
+    score_ax.set_ylabel("Anomaly score")
+    score_ax.axvline(onset, color="#555555", linestyle=":", label="Labeled onset")
+    score_ax.axvline(first, color="#a13428", linestyle=":", label="First valid alarm")
+    score_ax.legend(loc="upper left", fontsize=8, ncol=2)
     labels = raw["class"].map({i: {"normal": 0, "transient": 1, "anomaly": 2}[phase]
                                for i, phase in phases.items()}).fillna(-1)
-    axes[3].step(raw["timestamp"], labels, where="post", color="#2d5776")
-    axes[3].set_yticks([-1, 0, 1, 2], ["Unlabeled", "Normal", "Transient", "Anomaly"])
-    axes[3].set_xlabel("Petrobras timestamp")
+    label_ax.step(raw["timestamp"], labels, where="post", color="#2d5776")
+    label_ax.set_yticks([-1, 0, 1, 2], ["Unlabeled", "Normal", "Transient", "Anomaly"])
+    label_ax.set_xlabel("Petrobras timestamp")
     for ax in axes:
-        ax.axvline(onset, color="#555555", linestyle=":")
-        ax.axvline(first, color="#a13428", linestyle=":")
+        if ax is not score_ax:
+            ax.axvline(onset, color="#555555", linestyle=":")
+            ax.axvline(first, color="#a13428", linestyle=":")
         ax.grid(alpha=0.18)
     fig.suptitle(f"{case['well']} · event {case['event']} · real · onset and first valid alarm")
     fig.autofmt_xdate()
@@ -100,6 +112,12 @@ def plot_research(records, selected, root, metrics, predictions, figures):
     fig.savefig(figures / "real-detection-case.png", dpi=150)
     plt.close(fig)
     return case
+
+
+def alarm_occupancy(predictions, record):
+    path = predictions / f"{record['length_seconds']}-{record['model']}.parquet"
+    normal = pd.read_parquet(path, columns=["alarm"], filters=[("label", "=", 0)])
+    return int(normal["alarm"].sum()), len(normal)
 
 
 def fmt(value, digits=3):
@@ -128,7 +146,8 @@ def research_report(run, results, audit_file, root, output, sql_dir):
     export_comparison(records, output / "sql", sql_dir)
     best = max(records, key=lambda row: (row["validation_windows"]["average_precision"] or 0,
                                         -row["length_seconds"], row["model"]))
-    case = plot_research(records, best, root, metrics, results / "predictions" / run.name, output / "figures")
+    predictions = results / "predictions" / run.name
+    case = plot_research(records, best, root, metrics, predictions, output / "figures")
     window, event = best["test_windows"], best["test_events"]
     sources = audit["by_source"]
     split = info["split"]
@@ -153,13 +172,27 @@ def research_report(run, results, audit_file, root, output, sql_dir):
                             f"命中事件延迟中位数为 {fmt(e['median_delay_s'],1)} s")
     stat = next((r for r in records if r["model"] == "robust_z" and
                  r["length_seconds"] == best["length_seconds"]), None)
-    stat_text = f"同窗稳健统计基线 AP 为 {fmt(stat['test_windows']['average_precision'])}。" if stat else ""
+    machine = max((r for r in records if r["model"] not in {"dummy", "robust_z"} and
+                   r["length_seconds"] == best["length_seconds"]),
+                  key=lambda row: row["test_windows"]["average_precision"] or 0, default=None)
+    model_text = (f"同一窗口长度的机器学习基线中，{machine['model']} 测试 AP 最高，"
+                  f"为 {fmt(machine['test_windows']['average_precision'])}。"
+                  if machine else "")
+    if stat and best["model"] != "robust_z":
+        model_text += f"同窗稳健统计 AP 为 {fmt(stat['test_windows']['average_precision'])}。"
     well_text = f"可计算 AP 的井内范围为 {min(well_stats):.3f} 至 {max(well_stats):.3f}。" if well_stats else ""
     case_text = (f"案例井为 {case['well']}，事件 {case['event']}，"
                  f"从标注起始到首次有效告警 {case['delay_seconds']:.0f} 秒。"
                  f" [检测图](figures/real-detection-case.png)" if case else "所选模型没有可绘制的成功检测。")
     prepared = json.loads((Path(info["prepared"]) / "split.json").read_text(encoding="utf-8"))
     counts = {part: dict(sorted(Counter(i["event"] for i in group).items())) for part, group in split.items()}
+    event_coverage = "\n".join(f"| {event} | " + " | ".join(str(counts[part].get(event, 0)) for part in split) + " |"
+                               for event in sorted(map(int, audit["events"])))
+    concentration = max(well_rows, key=lambda row: row[3])
+    best_active, best_normal = alarm_occupancy(predictions, best)
+    dummy = next((row for row in records if row["model"] == "dummy" and
+                  row["length_seconds"] == best["length_seconds"]), None)
+    dummy_active, dummy_normal = alarm_occupancy(predictions, dummy) if dummy else (0, 0)
     report = f"""# 基于 Petrobras 3W 数据集的海上油井工业时序异常检测对比研究
 
 ## 摘要
@@ -182,7 +215,11 @@ def research_report(run, results, audit_file, root, output, sql_dir):
 
 ## 方法与实验设置
 
-划分为 {split_text}。先按匿名井和相同输入序列分组，再切窗，自动验证井、实例及序列指纹无交集。各事件文件数为 `{counts}`。稀少类别不保证在全部集合出现。所有配置共享同一真实井划分。
+划分为 {split_text}。先按匿名井和相同输入序列分组，再切窗，自动验证井、实例及序列指纹无交集。稀少类别不保证在全部集合出现。所有配置共享同一真实井划分。
+
+| 事件目录 | 训练实例 | 验证实例 | 测试实例 |
+|---:|---:|---:|---:|
+{event_coverage}
 
 时间戳排序后删除有冲突风险的重复时刻，并在非一秒间隔断开窗口。每秒读数只进入其后结束的窗口。异常目标为结束时刻官方 `class` 处在过渡或稳定异常阶段，正常为 0。空标签保持无效，作为评分时序保留。删除非有限值、超出阀门取值和极端压力温度失真仅作用于模型输入。有限前填最多 {info['config']['forward_fill_seconds']} 秒。
 
@@ -200,10 +237,10 @@ PR-AUC 为 PR 曲线梯形积分，AP 为按召回增量加权的平均精确率
 
 ## 错误分析与研究问题
 
-- **RQ1**　按验证 AP 选定 {best_name}。测试 AP 为 {fmt(window['average_precision'])}，F1 为 {fmt(window['f1'])}。{stat_text}
+- **RQ1**　按验证 AP 选定 {best_name}。测试 AP 为 {fmt(window['average_precision'])}，F1 为 {fmt(window['f1'])}。{model_text} 逐窗 F1 和事件命中率可能给出不同排名。
 - **RQ2**　模拟来源与真实井的可核验关系不足，实验 B 缺少可报告的独立测试。
 - **RQ3**　保持模型类型和井划分一致，{'，'.join(window_lines)}。命中数会改变延迟统计的样本构成。
-- **RQ4**　{well_text} 下表同时列出各井实际正类窗口和事件分母。
+- **RQ4**　{well_text} {concentration[0]} 贡献了总命中事件中的 {concentration[3]}/{event['detected_events']}，说明整体结果集中于少数井。下表同时列出各井实际正类窗口和事件分母。
 - **RQ5**　所选模型测试中正类窗口 {window['positive_windows']:,}/{window['labeled_windows']:,}，阴性窗口 {window['negative_windows']:,}。缺失分层按窗口内已选变量的原始平均缺失比例计算。阶段及井构成会影响各层结果。
 
 | 井 | AP | 正类窗口 | 命中事件 |
@@ -215,6 +252,8 @@ PR-AUC 为 PR 曲线梯形积分，AP 为按召回增量加权的平均精确率
 {chr(10).join(missing_lines)}
 
 所选模型混淆矩阵为 TN {window['tn']:,}、FP {window['fp']:,}、FN {window['fn']:,}、TP {window['tp']:,}。事件漏检 {event['missed_events']}，正常误报 {event['normal_false_alarms']} 次，分母 {event['normal_seconds']:,} 秒。其中事件起点前 {event['pre_onset_false_alarms']} 次。命中延迟统计样本为 {event['delay_n']} 个，中位数 {fmt(event['median_delay_s'],1)} 秒，90 分位数 {fmt(event['p90_delay_s'],1)} 秒。{case_text}
+
+所选模型在 {best_active:,}/{best_normal:,} 个正常可评分窗持续报警，同窗 Dummy 为 {dummy_active:,}/{dummy_normal:,}。误报次数只计在正常标签时触发的报警。持续跨入正常阶段的报警体现在占用窗数。原始窗口为离线可用性，生产情境中的值班负担还取决于告警归并策略。
 
 ## 讨论与局限
 

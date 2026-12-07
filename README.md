@@ -12,9 +12,15 @@ uv sync --locked --python 3.12
 uv run --locked energyintel data download
 uv run --locked energyintel data verify-samples
 uv run --locked energyintel data download --full
+uv run --locked energyintel data audit
+uv run --locked energyintel data explore
+uv run --locked energyintel data sql
+uv run --locked energyintel data prepare
 uv run --locked pytest
 ```
 
 The downloader uses the tree from Petrobras commit `bfa7a6480c16fc14c81e64a5139080a1c6b80980`. It checks each blob against the tree and records SHA-256 hashes, byte counts and source in local manifests under `data/raw/3w/`. Downloads reuse verified files.
+
+Provide the path printed by `data prepare` to `energyintel train --prepared`. Use the path printed by `train` with `evaluate --run`, `compare --run` and `report --run`. See the [Chinese commands](README.zh-CN.md) and [research report](reports/research-report.md) for the completed real-well experiment.
 
 Petrobras released 3W Dataset 2.0.0 under CC BY 4.0. Cite the 3W Project and Vaz Vargas et al., *Scientific Data* 13, 949 (2026), when using the dataset. Project code is MIT-licensed. [Official release notes](https://github.com/petrobras/3W/tree/bfa7a6480c16fc14c81e64a5139080a1c6b80980/dataset) · [Citation instructions](https://github.com/petrobras/3W/blob/bfa7a6480c16fc14c81e64a5139080a1c6b80980/CITATION.md) · [Data paper](https://doi.org/10.1038/s41597-026-07225-z) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

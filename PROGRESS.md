@@ -11,7 +11,7 @@
 
 ## 恢复入口
 
-数据清单为 `data/raw/3w/manifest-sample.json`，全量下载成功后生成 `data/raw/3w/manifest.json`。尚无真实模型训练、模型产物或独立测试指标。
+样本清单为 `data/raw/3w/manifest-sample.json`，完整清单为 `data/raw/3w/manifest.json`。同一目录中保留官方快照，可用 `--archive` 校验和恢复文件。
 
 ```powershell
 $env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
@@ -25,3 +25,16 @@ uv run --locked energyintel data download --full
 - 全量数据质量报告见 [data-audit.md](reports/data-audit.md)，逐实例 JSON 在 `reports/data-audit.json`。已执行完整库存 SQL 查询，样本 Notebook 含实读图表和代码输出。
 - 真实井划分为训练 24、验证 8、测试 8 口，固定清单在 `data/processed/4d35559712bfbbca/split.json`。六个基线共用此划分，井、实例和输入序列指纹的分区交集均为空。
 - Phase 0 本地提交为 `99107a5`。特征准备与 14 项无数据集依赖的测试已通过。
+
+## Phase 2–4 真实实验与交付
+
+- 审计、划分和基线代码提交为 `4fa0bd2`，实验 `14f599e0cf334195` 固定此代码版本。六种 CPU 基线和三个窗口组合均已训练、验证阈值锁定并执行独立真实测试。
+- 每个模型的参数、拟合耗时、阈值、逐井指标和事件统计保存在 `results/experiments/` 与 `results/metrics/`。模型和逐窗预测留在 F 盘。汇总见 [研究报告](reports/research-report.md) · [验收记录](docs/validation-v0.1.0.md)。
+- 模拟增强等待证明 OLGA 模型与验证、测试井独立所需的来源。当前结果只覆盖 Real Only。轻量深度学习、额外解释性、历史回放和面试手册仍为可选扩展。
+- 恢复现有真实实验时，在 `uv sync --locked` 后执行以下命令。已完成的记录会复用。
+
+```powershell
+uv run --locked energyintel train --prepared data/processed/4d35559712bfbbca
+uv run --locked energyintel evaluate --run results/experiments/14f599e0cf334195
+uv run --locked energyintel report --run results/experiments/14f599e0cf334195
+```
