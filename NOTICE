@@ -1,0 +1,20 @@
+EnergyIntel conducts independent and reproducible research on cross-well
+anomaly detection using the Petrobras 3W Dataset.
+EnergyIntel source code is available under the MIT License in LICENSE.
+
+Data attribution
+Petrobras 3W Dataset 2.0.0, Git snapshot bfa7a6480c16fc14c81e64a5139080a1c6b80980
+Source https://github.com/petrobras/3W/tree/bfa7a6480c16fc14c81e64a5139080a1c6b80980/dataset
+Data description https://doi.org/10.1038/s41597-026-07225-z
+Dataset archive https://doi.org/10.6084/m9.figshare.29205836.v1
+Data license https://creativecommons.org/licenses/by/4.0/
+
+EnergyIntel processed the public data into window features, statistics,
+predictions and figures. Project-authored data-derived charts and tabular
+results in reports/ are made available under CC BY 4.0 with attribution to
+Petrobras 3W and EnergyIntel. Original dataset files retain their upstream
+license. Keep the source, license link and description of adaptations when
+redistributing those materials.
+
+The separately available 3W Toolkit is Apache 2.0. This project does not
+vendor the Toolkit. Dependencies retain their own licenses.

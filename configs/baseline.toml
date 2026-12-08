@@ -1,0 +1,12 @@
+seed = 42
+window_lengths = [60, 300, 900]
+step_seconds = 30
+forward_fill_seconds = 5
+min_train_sensor_coverage = 0.10
+max_window_missing = 0.90
+max_sensors = 10
+max_fit_windows = 120000
+validation_fraction = 0.20
+test_fraction = 0.20
+models = ["dummy", "robust_z", "logistic", "random_forest", "hist_gradient_boosting", "isolation_forest"]
+alarm_persistence = [1, 2, 3]

@@ -1,0 +1,27 @@
+[project]
+name = "energyintel"
+version = "1.0.0"
+description = "Reproducible offshore well anomaly detection on Petrobras 3W"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2",
+    "pandas>=2.2",
+    "pyarrow>=19",
+    "duckdb>=1.2",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.6",
+    "joblib>=1.4",
+]
+
+[project.scripts]
+energyintel = "energyintel.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6.29"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

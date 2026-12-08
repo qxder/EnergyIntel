@@ -1,0 +1,6 @@
+event,source,instances,labeled_events,median_observed_span_s,median_positive_span_s
+0,real,1,0,10770.0,
+1,drawn,1,1,14399.0,12958.0
+2,real,1,1,7271.0,1512.0
+4,real,1,1,10666.0,7066.0
+6,simulated,1,1,26998.0,25198.0

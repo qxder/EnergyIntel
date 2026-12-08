@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="216pt" viewBox="0 0 720 216" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:description>EnergyIntel. Adapted from Petrobras 3W Dataset 2.0.0, CC BY 4.0.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 216
+L 720 216
+L 720 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 62.859625 102.712791
+L 182.228375 102.712791
+Q 189.728375 102.712791 189.728375 95.212791
+L 189.728375 85.212009
+Q 189.728375 77.712009 182.228375 77.712009
+L 62.859625 77.712009
+Q 55.359625 77.712009 55.359625 85.212009
+L 55.359625 95.212791
+Q 55.359625 102.712791 62.859625 102.712791
+z
+" style="fill: #edf3f7; stroke: #214b69; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #214b69" x="122.544" y="92.810447" transform="rotate(-0 122.544 92.810447)">Pinned Petrobras 3W</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #596a75" x="122.544" y="151.648242" transform="rotate(-0 122.544 151.648242)">Audit files and measurements</text>
+   </g>
+   <g id="text_3">
+    <g id="patch_3">
+     <path d="M 297.639063 102.712791
+L 422.360938 102.712791
+Q 429.860938 102.712791 429.860938 95.212791
+L 429.860938 85.212009
+Q 429.860938 77.712009 422.360938 77.712009
+L 297.639063 77.712009
+Q 290.139063 77.712009 290.139063 85.212009
+L 290.139063 95.212791
+Q 290.139063 102.712791 297.639063 102.712791
+z
+" style="fill: #edf3f7; stroke: #214b69; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #214b69" x="360" y="92.810447" transform="rotate(-0 360 92.810447)">Well-group evaluation</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #596a75" x="360" y="151.648242" transform="rotate(-0 360 151.648242)">Fit on training wells and tune in inner folds</text>
+   </g>
+   <g id="text_5">
+    <g id="patch_4">
+     <path d="M 545.86225 102.712791
+L 649.04975 102.712791
+Q 656.54975 102.712791 656.54975 95.212791
+L 656.54975 85.212009
+Q 656.54975 77.712009 649.04975 77.712009
+L 545.86225 77.712009
+Q 538.36225 77.712009 538.36225 85.212009
+L 538.36225 95.212791
+Q 538.36225 102.712791 545.86225 102.712791
+z
+" style="fill: #edf3f7; stroke: #214b69; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #214b69" x="597.456" y="92.810447" transform="rotate(-0 597.456 92.810447)">Alarm assessment</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #596a75" x="597.456" y="151.648242" transform="rotate(-0 597.456 151.648242)">Evaluate once per outer test well</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 201.367204 90.2124
+Q 234.287629 90.2124 266.090021 90.2124
+" style="fill: none; stroke: #214b69; stroke-linecap: round"/>
+    <path d="M 262.090021 88.2124
+L 266.090021 90.2124
+L 262.090021 92.2124
+" style="fill: none; stroke: #214b69; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 438.823204 90.2124
+Q 471.743629 90.2124 503.546021 90.2124
+" style="fill: none; stroke: #214b69; stroke-linecap: round"/>
+    <path d="M 499.546021 88.2124
+L 503.546021 90.2124
+L 499.546021 92.2124
+" style="fill: none; stroke: #214b69; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596a75" x="39.6" y="213.408" transform="rotate(-0 39.6 213.408)">Fixed baseline: 24/8/8 wells. Retrospective study: four outer folds and three inner folds.</text>
+  </g>
+ </g>
+</svg>

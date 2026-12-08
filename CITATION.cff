@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+message: "Cite EnergyIntel and attribute the Petrobras 3W dataset and paper when using the data."
+title: EnergyIntel
+version: "1.0.0"
+type: software
+authors:
+  - name: EnergyIntel contributors
+license: MIT
+references:
+  - type: data
+    title: 3W Dataset 2.0.0
+    authors:
+      - family-names: Vargas
+        given-names: Ricardo
+    doi: 10.6084/m9.figshare.29205836.v1
+    url: https://github.com/petrobras/3W/tree/bfa7a6480c16fc14c81e64a5139080a1c6b80980/dataset
+    version: 2.0.0
+    year: 2025
+  - type: article
+    title: "3W Dataset 2.0.0: a realistic and public dataset with rare undesirable real events in oil wells"
+    authors:
+      - family-names: Vaz Vargas
+        given-names: Ricardo Emanuel
+      - family-names: de Melo Junior
+        given-names: Afrânio José
+      - family-names: de Campos Lima
+        given-names: Claudio Benevenuto
+      - family-names: de Araújo
+        given-names: Jean Carlos Dias
+      - family-names: de Araujo Fernandes
+        given-names: Mateus
+      - family-names: Alves Pinto
+        given-names: Rogério Leite
+      - family-names: Barbosa
+        given-names: Jader Riso
+        name-suffix: Jr.
+      - family-names: Munaro
+        given-names: Celso José
+      - family-names: Ciarelli
+        given-names: Patrick Marques
+      - family-names: Varejão
+        given-names: Flávio Miguel
+      - family-names: Barrocas
+        given-names: Felipe Muntzberg
+      - family-names: Carneiro
+        given-names: João Neuenschwander Escosteguy
+      - family-names: Scramignon
+        given-names: Matheus Lima
+      - family-names: Branco
+        given-names: Rodrigo Castello
+      - family-names: Siqueira
+        given-names: Tiago Pereira
+      - family-names: de Lima Junior
+        given-names: Eduardo Toledo
+      - family-names: de Melo Nery Oliveira
+        given-names: Igor
+      - family-names: Lopes
+        given-names: Lucas Gouveia Omena
+      - family-names: de Gouveia
+        given-names: Lucas Pereira
+      - family-names: Peixer
+        given-names: Guilherme Fidelis
+      - family-names: Cadena
+        given-names: Jaime Andrés Lozano
+    journal: Scientific Data
+    year: 2026
+    volume: 13
+    doi: 10.1038/s41597-026-07225-z

@@ -1,0 +1,3513 @@
+{
+  "scope": "sample",
+  "complete": false,
+  "upstream_commit": "bfa7a6480c16fc14c81e64a5139080a1c6b80980",
+  "version": "2.0.0",
+  "expected_parquet_files": 2228,
+  "verified_parquet_bytes": 887624,
+  "total": {
+    "instances": 5,
+    "rows": 70109,
+    "phases": {
+      "normal": 12571,
+      "unlabeled": 10800,
+      "transient": 20242,
+      "anomaly": 26496
+    },
+    "phase_shares": {
+      "normal": 0.1793065084368626,
+      "transient": 0.2887218474090345,
+      "anomaly": 0.37792580125233566,
+      "unlabeled": 0.15404584290176726,
+      "unknown": 0.0
+    },
+    "sensors": {
+      "ABER-CKGL": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ABER-CKP": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-DHSV": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-M1": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-M2": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-PXO": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-SDV-GL": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-SDV-P": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-W1": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-W2": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "ESTADO-XO": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "P-ANULAR": {
+        "missing": 41399,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 28710,
+        "constant": 0,
+        "sum": 459427552210.0,
+        "missing_share": 0.590494800952802,
+        "mean": 16002352.915708812
+      },
+      "P-JUS-BS": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "P-JUS-CKGL": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "P-JUS-CKP": {
+        "missing": 43110,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 26999,
+        "constant": 0,
+        "sum": 30041331318.971245,
+        "missing_share": 0.6148996562495542,
+        "mean": 1112683.1111882383
+      },
+      "P-MON-CKGL": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "P-MON-CKP": {
+        "missing": 28710,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 41399,
+        "constant": 0,
+        "sum": 65668574407.36947,
+        "missing_share": 0.40950519904719795,
+        "mean": 1586235.7643269033
+      },
+      "P-MON-SDV-P": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "P-PDG": {
+        "missing": 0,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 70109,
+        "constant": 2,
+        "sum": 961455950764.3125,
+        "missing_share": 0.0,
+        "mean": 13713730.773000792
+      },
+      "PT-P": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "P-TPT": {
+        "missing": 0,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 70109,
+        "constant": 1,
+        "sum": 984925531501.2576,
+        "missing_share": 0.0,
+        "mean": 14048489.231072439
+      },
+      "QBS": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "QGL": {
+        "missing": 70109,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 0,
+        "constant": 0,
+        "sum": 0.0,
+        "missing_share": 1.0,
+        "mean": null
+      },
+      "T-JUS-CKP": {
+        "missing": 28710,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 41399,
+        "constant": 0,
+        "sum": 3261562.623781194,
+        "missing_share": 0.40950519904719795,
+        "mean": 78.78360887415623
+      },
+      "T-MON-CKP": {
+        "missing": 43110,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 26999,
+        "constant": 0,
+        "sum": 2516153.361102746,
+        "missing_share": 0.6148996562495542,
+        "mean": 93.19431686739308
+      },
+      "T-PDG": {
+        "missing": 62837,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 7272,
+        "constant": 0,
+        "sum": 914830.3223,
+        "missing_share": 0.8962757991128101,
+        "mean": 125.80174949119912
+      },
+      "T-TPT": {
+        "missing": 26999,
+        "infinite": 0,
+        "outside_declared_domain": 0,
+        "finite": 43110,
+        "constant": 0,
+        "sum": 4865815.697702885,
+        "missing_share": 0.3851003437504457,
+        "mean": 112.86976798197367
+      }
+    }
+  },
+  "events": {
+    "0": {
+      "name": "Normal Operation",
+      "instances": 1,
+      "labeled_positive_instances": 0,
+      "median_instance_span_seconds": 10770.0
+    },
+    "1": {
+      "name": "Abrupt Increase of BSW",
+      "instances": 1,
+      "labeled_positive_instances": 1,
+      "median_instance_span_seconds": 14399.0
+    },
+    "2": {
+      "name": "Spurious Closure of DHSV",
+      "instances": 1,
+      "labeled_positive_instances": 1,
+      "median_instance_span_seconds": 7271.0
+    },
+    "3": {
+      "name": "Severe Slugging",
+      "instances": 0,
+      "labeled_positive_instances": 0,
+      "median_instance_span_seconds": null
+    },
+    "4": {
+      "name": "Flow Instability",
+      "instances": 1,
+      "labeled_positive_instances": 1,
+      "median_instance_span_seconds": 10666.0
+    },
+    "5": {
+      "name": "Rapid Productivity Loss",
+      "instances": 0,
+      "labeled_positive_instances": 0,
+      "median_instance_span_seconds": null
+    },
+    "6": {
+      "name": "Quick Restriction in PCK",
+      "instances": 1,
+      "labeled_positive_instances": 1,
+      "median_instance_span_seconds": 26998.0
+    },
+    "7": {
+      "name": "Scaling in PCK",
+      "instances": 0,
+      "labeled_positive_instances": 0,
+      "median_instance_span_seconds": null
+    },
+    "8": {
+      "name": "Hydrate in Production Line",
+      "instances": 0,
+      "labeled_positive_instances": 0,
+      "median_instance_span_seconds": null
+    },
+    "9": {
+      "name": "Hydrate in Service Line",
+      "instances": 0,
+      "labeled_positive_instances": 0,
+      "median_instance_span_seconds": null
+    }
+  },
+  "by_source": {
+    "real": {
+      "instances": 3,
+      "rows": 28710,
+      "phases": {
+        "normal": 9330,
+        "unlabeled": 10800,
+        "transient": 1513,
+        "anomaly": 7067
+      },
+      "phase_shares": {
+        "normal": 0.32497387669801464,
+        "transient": 0.05269940787182167,
+        "anomaly": 0.246151166840822,
+        "unlabeled": 0.3761755485893417,
+        "unknown": 0.0
+      },
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ABER-CKP": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-DHSV": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M1": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M2": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-PXO": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-P": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W1": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W2": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-XO": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-ANULAR": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 28710,
+          "constant": 0,
+          "sum": 459427552210.0,
+          "missing_share": 0.0,
+          "mean": 16002352.915708812
+        },
+        "P-JUS-BS": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKGL": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKP": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKGL": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKP": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-SDV-P": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 28710,
+          "constant": 2,
+          "sum": 277555574970.0,
+          "missing_share": 0.0,
+          "mean": 9667557.470219435
+        },
+        "PT-P": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 28710,
+          "constant": 1,
+          "sum": 511022443960.0,
+          "missing_share": 0.0,
+          "mean": 17799458.16649251
+        },
+        "QBS": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "QGL": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-JUS-CKP": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-MON-CKP": {
+          "missing": 28710,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-PDG": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": 0,
+          "sum": 914830.3223,
+          "missing_share": 0.7467084639498432,
+          "mean": 125.80174949119912
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 28710,
+          "constant": 0,
+          "sum": 3280283.94163,
+          "missing_share": 0.0,
+          "mean": 114.25579733995123
+        }
+      }
+    },
+    "drawn": {
+      "instances": 1,
+      "rows": 14400,
+      "phases": {
+        "transient": 11529,
+        "normal": 1441,
+        "anomaly": 1430
+      },
+      "phase_shares": {
+        "normal": 0.10006944444444445,
+        "transient": 0.800625,
+        "anomaly": 0.09930555555555555,
+        "unlabeled": 0.0,
+        "unknown": 0.0
+      },
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ABER-CKP": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-DHSV": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M1": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M2": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-PXO": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-P": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W1": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W2": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-XO": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-ANULAR": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-BS": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKP": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": 0,
+          "sum": 211612.98578951534,
+          "missing_share": 0.0,
+          "mean": 14.69534623538301
+        },
+        "P-MON-SDV-P": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": 0,
+          "sum": 4468560.684474897,
+          "missing_share": 0.0,
+          "mean": 310.3167141996456
+        },
+        "PT-P": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": 0,
+          "sum": 1292800.6253485917,
+          "missing_share": 0.0,
+          "mean": 89.77782120476331
+        },
+        "QBS": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "QGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-JUS-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": 0,
+          "sum": 868003.789624919,
+          "missing_share": 0.0,
+          "mean": 60.278040946174926
+        },
+        "T-MON-CKP": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-PDG": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": 0,
+          "sum": 1585531.7560728844,
+          "missing_share": 0.0,
+          "mean": 110.10637194950586
+        }
+      }
+    },
+    "simulated": {
+      "instances": 1,
+      "rows": 26999,
+      "phases": {
+        "anomaly": 17999,
+        "transient": 7200,
+        "normal": 1800
+      },
+      "phase_shares": {
+        "normal": 0.066669135893922,
+        "transient": 0.266676543575688,
+        "anomaly": 0.66665432053039,
+        "unlabeled": 0.0,
+        "unknown": 0.0
+      },
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ABER-CKP": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-DHSV": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M1": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M2": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-PXO": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-P": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W1": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W2": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-XO": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-ANULAR": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-BS": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": 0,
+          "sum": 30041331318.971245,
+          "missing_share": 0.0,
+          "mean": 1112683.1111882383
+        },
+        "P-MON-CKGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": 0,
+          "sum": 65668362794.38368,
+          "missing_share": 0.0,
+          "mean": 2432251.668372298
+        },
+        "P-MON-SDV-P": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": 0,
+          "sum": 683895907233.628,
+          "missing_share": 0.0,
+          "mean": 25330416.209253233
+        },
+        "PT-P": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": 0,
+          "sum": 473901794740.6322,
+          "missing_share": 0.0,
+          "mean": 17552568.41885374
+        },
+        "QBS": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "QGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-JUS-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": 0,
+          "sum": 2393558.8341562753,
+          "missing_share": 0.0,
+          "mean": 88.65361065803457
+        },
+        "T-MON-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": 0,
+          "sum": 2516153.361102746,
+          "missing_share": 0.0,
+          "mean": 93.19431686739308
+        },
+        "T-PDG": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-TPT": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        }
+      }
+    }
+  },
+  "by_well": {
+    "WELL-00002": {
+      "instances": 2,
+      "rows": 21438,
+      "phases": {
+        "normal": 7171,
+        "unlabeled": 7200,
+        "anomaly": 7067
+      },
+      "phase_shares": {
+        "normal": 0.334499486892434,
+        "transient": 0.0,
+        "anomaly": 0.32964828808657526,
+        "unlabeled": 0.33585222502099077,
+        "unknown": 0.0
+      },
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ABER-CKP": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-DHSV": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M1": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M2": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-PXO": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-P": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W1": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W2": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-XO": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-ANULAR": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 21438,
+          "constant": 0,
+          "sum": 353004071080.0,
+          "missing_share": 0.0,
+          "mean": 16466278.154678607
+        },
+        "P-JUS-BS": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKGL": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKP": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKGL": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKP": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-SDV-P": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 21438,
+          "constant": 2,
+          "sum": 0.0,
+          "missing_share": 0.0,
+          "mean": 0.0
+        },
+        "PT-P": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 21438,
+          "constant": 1,
+          "sum": 352562289920.0,
+          "missing_share": 0.0,
+          "mean": 16445670.767795503
+        },
+        "QBS": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "QGL": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-JUS-CKP": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-MON-CKP": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-PDG": {
+          "missing": 21438,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 21438,
+          "constant": 0,
+          "sum": 2526546.2410999998,
+          "missing_share": 0.0,
+          "mean": 117.8536356516466
+        }
+      }
+    },
+    "WELL-00011": {
+      "instances": 1,
+      "rows": 7272,
+      "phases": {
+        "unlabeled": 3600,
+        "normal": 2159,
+        "transient": 1513
+      },
+      "phase_shares": {
+        "normal": 0.2968921892189219,
+        "transient": 0.20805830583058305,
+        "anomaly": 0.0,
+        "unlabeled": 0.49504950495049505,
+        "unknown": 0.0
+      },
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ABER-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-DHSV": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M1": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-M2": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-PXO": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-SDV-P": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W1": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-W2": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "ESTADO-XO": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-ANULAR": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": 0,
+          "sum": 106423481130.0,
+          "missing_share": 0.0,
+          "mean": 14634692.12458746
+        },
+        "P-JUS-BS": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-JUS-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-MON-SDV-P": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": 0,
+          "sum": 277555574970.0,
+          "missing_share": 0.0,
+          "mean": 38167708.32920792
+        },
+        "PT-P": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": 0,
+          "sum": 158460154040.0,
+          "missing_share": 0.0,
+          "mean": 21790450.22552255
+        },
+        "QBS": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "QGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-JUS-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-MON-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": 0,
+          "sum": 0.0,
+          "missing_share": 1.0,
+          "mean": null
+        },
+        "T-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": 0,
+          "sum": 914830.3223,
+          "missing_share": 0.0,
+          "mean": 125.80174949119912
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": 0,
+          "sum": 753737.70053,
+          "missing_share": 0.0,
+          "mean": 103.64929875275028
+        }
+      }
+    }
+  },
+  "timestamp_issues": {
+    "timestamp_missing": 0,
+    "timestamp_duplicate_rows": 0,
+    "timestamp_backward_steps": 0,
+    "intervals_outside_1s": 0
+  },
+  "same_well_overlaps": [],
+  "identical_series": [],
+  "instances": [
+    {
+      "path": "dataset/0/WELL-00002_20131214190030.parquet",
+      "event": 0,
+      "source": "real",
+      "well": "WELL-00002",
+      "bytes": 88321,
+      "sha256": "85beb567d3323a10501711f7e115ebdb5a6b82fdf5cbde818aed64858cc0c867",
+      "git_blob": "7d17ceb209558f54235b561b77dfbb0fec83056f",
+      "series_sha256": "1ac6aa7e53ba9116cbfe91fa5647d1fdec2f3f1820482ddc78950f45658d2b73",
+      "rows": 10771,
+      "first": "2013-12-14T19:00:30",
+      "last": "2013-12-14T22:00:00",
+      "span_seconds": 10770.0,
+      "onset": null,
+      "last_positive": null,
+      "steady_onset": null,
+      "positive_span_seconds": null,
+      "class": {
+        "0": 7171,
+        "unlabeled": 3600
+      },
+      "state": {
+        "0": 7171,
+        "unlabeled": 3600
+      },
+      "phases": {
+        "normal": 7171,
+        "unlabeled": 3600
+      },
+      "timestamp_missing": 0,
+      "timestamp_duplicate_rows": 0,
+      "timestamp_backward_steps": 0,
+      "intervals_outside_1s": 0,
+      "modal_interval_seconds": 1.0,
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ABER-CKP": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-DHSV": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M1": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M2": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-PXO": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-P": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W1": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W2": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-XO": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-ANULAR": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10771,
+          "constant": false,
+          "min": 16398550.0,
+          "max": 16418500.0,
+          "sum": 176693579730.0
+        },
+        "P-JUS-BS": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKGL": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKP": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKGL": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKP": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-SDV-P": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10771,
+          "constant": true,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "PT-P": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10771,
+          "constant": true,
+          "min": 16538200.0,
+          "max": 16538200.0,
+          "sum": 178132952200.0
+        },
+        "QBS": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "QGL": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-JUS-CKP": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-MON-CKP": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-PDG": {
+          "missing": 10771,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10771,
+          "constant": false,
+          "min": 118.0437,
+          "max": 118.1218,
+          "sum": 1272099.2574999998
+        }
+      },
+      "physical_schema": {
+        "ABER-CKGL": "double",
+        "ABER-CKP": "double",
+        "ESTADO-DHSV": "double",
+        "ESTADO-M1": "double",
+        "ESTADO-M2": "double",
+        "ESTADO-PXO": "double",
+        "ESTADO-SDV-GL": "double",
+        "ESTADO-SDV-P": "double",
+        "ESTADO-W1": "double",
+        "ESTADO-W2": "double",
+        "ESTADO-XO": "double",
+        "P-ANULAR": "double",
+        "P-JUS-BS": "double",
+        "P-JUS-CKGL": "double",
+        "P-JUS-CKP": "double",
+        "P-MON-CKGL": "double",
+        "P-MON-CKP": "double",
+        "P-MON-SDV-P": "double",
+        "P-PDG": "double",
+        "PT-P": "double",
+        "P-TPT": "double",
+        "QBS": "double",
+        "QGL": "double",
+        "T-JUS-CKP": "double",
+        "T-MON-CKP": "double",
+        "T-PDG": "double",
+        "T-TPT": "double",
+        "class": "int16",
+        "state": "int16",
+        "timestamp": "timestamp[ns]"
+      }
+    },
+    {
+      "path": "dataset/1/DRAWN_00008.parquet",
+      "event": 1,
+      "source": "drawn",
+      "well": null,
+      "bytes": 237071,
+      "sha256": "6c7d930ebdc424a62dba5e2ff64901d32ac90eac6ce68f813347de131ac79db0",
+      "git_blob": "c5e8d25a9b6ecfb482f30bb4c4e90dedfbe2afa9",
+      "series_sha256": "c8eb700cfd57a884ddc556a2a1d6f539ed0f80cd8547f8ed43a93eef74efa790",
+      "rows": 14400,
+      "first": "2018-09-05T20:44:36",
+      "last": "2018-09-06T00:44:35",
+      "span_seconds": 14399.0,
+      "onset": "2018-09-05T21:08:37",
+      "last_positive": "2018-09-06T00:44:35",
+      "steady_onset": "2018-09-06T00:20:46",
+      "positive_span_seconds": 12958.0,
+      "class": {
+        "101": 11529,
+        "0": 1441,
+        "1": 1430
+      },
+      "state": {
+        "0": 14400
+      },
+      "phases": {
+        "transient": 11529,
+        "normal": 1441,
+        "anomaly": 1430
+      },
+      "timestamp_missing": 0,
+      "timestamp_duplicate_rows": 0,
+      "timestamp_backward_steps": 0,
+      "intervals_outside_1s": 0,
+      "modal_interval_seconds": 1.0,
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ABER-CKP": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-DHSV": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M1": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M2": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-PXO": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-P": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W1": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W2": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-XO": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-ANULAR": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-BS": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKP": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": false,
+          "min": 14.51028,
+          "max": 14.95758,
+          "sum": 211612.98578951534
+        },
+        "P-MON-SDV-P": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": false,
+          "min": 310.0347,
+          "max": 310.6054,
+          "sum": 4468560.684474897
+        },
+        "PT-P": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": false,
+          "min": 89.60026,
+          "max": 89.96144,
+          "sum": 1292800.6253485917
+        },
+        "QBS": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "QGL": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-JUS-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": false,
+          "min": 60.07841,
+          "max": 60.52956,
+          "sum": 868003.789624919
+        },
+        "T-MON-CKP": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-PDG": {
+          "missing": 14400,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 14400,
+          "constant": false,
+          "min": 110.027,
+          "max": 110.2082,
+          "sum": 1585531.7560728844
+        }
+      },
+      "physical_schema": {
+        "ABER-CKGL": "double",
+        "ABER-CKP": "double",
+        "ESTADO-DHSV": "double",
+        "ESTADO-M1": "double",
+        "ESTADO-M2": "double",
+        "ESTADO-PXO": "double",
+        "ESTADO-SDV-GL": "double",
+        "ESTADO-SDV-P": "double",
+        "ESTADO-W1": "double",
+        "ESTADO-W2": "double",
+        "ESTADO-XO": "double",
+        "P-ANULAR": "double",
+        "P-JUS-BS": "double",
+        "P-JUS-CKGL": "double",
+        "P-JUS-CKP": "double",
+        "P-MON-CKGL": "double",
+        "P-MON-CKP": "double",
+        "P-MON-SDV-P": "double",
+        "P-PDG": "double",
+        "PT-P": "double",
+        "P-TPT": "double",
+        "QBS": "double",
+        "QGL": "double",
+        "T-JUS-CKP": "double",
+        "T-MON-CKP": "double",
+        "T-PDG": "double",
+        "T-TPT": "double",
+        "class": "int16",
+        "state": "int16",
+        "timestamp": "timestamp[ns]"
+      }
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140530083203.parquet",
+      "event": 2,
+      "source": "real",
+      "well": "WELL-00011",
+      "bytes": 115343,
+      "sha256": "3c371ca8b5645e99e58625ee412736ca95ef469948605519dc6a115719e60be1",
+      "git_blob": "a220d4f8fb655b1a5030817206d53fe09f62d269",
+      "series_sha256": "e4c388a2ec712b0fb9a374fc4139aed07b02aa4224efe209e54e17d1cc97e631",
+      "rows": 7272,
+      "first": "2014-05-30T08:32:03",
+      "last": "2014-05-30T10:33:14",
+      "span_seconds": 7271.0,
+      "onset": "2014-05-30T10:08:02",
+      "last_positive": "2014-05-30T10:33:14",
+      "steady_onset": null,
+      "positive_span_seconds": 1512.0,
+      "class": {
+        "unlabeled": 3600,
+        "0": 2159,
+        "102": 1513
+      },
+      "state": {
+        "0": 3672,
+        "unlabeled": 3600
+      },
+      "phases": {
+        "unlabeled": 3600,
+        "normal": 2159,
+        "transient": 1513
+      },
+      "timestamp_missing": 0,
+      "timestamp_duplicate_rows": 0,
+      "timestamp_backward_steps": 0,
+      "intervals_outside_1s": 0,
+      "modal_interval_seconds": 1.0,
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ABER-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-DHSV": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M1": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M2": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-PXO": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-P": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W1": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W2": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-XO": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-ANULAR": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": false,
+          "min": 14567830.0,
+          "max": 14661930.0,
+          "sum": 106423481130.0
+        },
+        "P-JUS-BS": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-SDV-P": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": false,
+          "min": 38041960.0,
+          "max": 38727110.0,
+          "sum": 277555574970.0
+        },
+        "PT-P": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": false,
+          "min": 16296650.0,
+          "max": 24627550.0,
+          "sum": 158460154040.0
+        },
+        "QBS": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "QGL": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-JUS-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-MON-CKP": {
+          "missing": 7272,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": false,
+          "min": 125.4108,
+          "max": 125.8527,
+          "sum": 914830.3223
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 7272,
+          "constant": false,
+          "min": 47.80243,
+          "max": 111.8354,
+          "sum": 753737.70053
+        }
+      },
+      "physical_schema": {
+        "ABER-CKGL": "double",
+        "ABER-CKP": "double",
+        "ESTADO-DHSV": "double",
+        "ESTADO-M1": "double",
+        "ESTADO-M2": "double",
+        "ESTADO-PXO": "double",
+        "ESTADO-SDV-GL": "double",
+        "ESTADO-SDV-P": "double",
+        "ESTADO-W1": "double",
+        "ESTADO-W2": "double",
+        "ESTADO-XO": "double",
+        "P-ANULAR": "double",
+        "P-JUS-BS": "double",
+        "P-JUS-CKGL": "double",
+        "P-JUS-CKP": "double",
+        "P-MON-CKGL": "double",
+        "P-MON-CKP": "double",
+        "P-MON-SDV-P": "double",
+        "P-PDG": "double",
+        "PT-P": "double",
+        "P-TPT": "double",
+        "QBS": "double",
+        "QGL": "double",
+        "T-JUS-CKP": "double",
+        "T-MON-CKP": "double",
+        "T-PDG": "double",
+        "T-TPT": "double",
+        "class": "int16",
+        "state": "int16",
+        "timestamp": "timestamp[ns]"
+      }
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121070214.parquet",
+      "event": 4,
+      "source": "real",
+      "well": "WELL-00002",
+      "bytes": 89777,
+      "sha256": "4fcb5e85d481d38d962f43307026bfbc036862cf6a71fc249daeb087409bac4a",
+      "git_blob": "c60d533e467c11427cdb09c48c69ae70fa248ae2",
+      "series_sha256": "1d209128fc15e4d11e1a2edda4d61282d305e9fece4afb876c9746898ee77c8c",
+      "rows": 10667,
+      "first": "2014-01-21T07:02:14",
+      "last": "2014-01-21T10:00:00",
+      "span_seconds": 10666.0,
+      "onset": "2014-01-21T08:02:14",
+      "last_positive": "2014-01-21T10:00:00",
+      "steady_onset": "2014-01-21T08:02:14",
+      "positive_span_seconds": 7066.0,
+      "class": {
+        "4": 7067,
+        "unlabeled": 3600
+      },
+      "state": {
+        "0": 7067,
+        "unlabeled": 3600
+      },
+      "phases": {
+        "anomaly": 7067,
+        "unlabeled": 3600
+      },
+      "timestamp_missing": 0,
+      "timestamp_duplicate_rows": 0,
+      "timestamp_backward_steps": 0,
+      "intervals_outside_1s": 0,
+      "modal_interval_seconds": 1.0,
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ABER-CKP": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-DHSV": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M1": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M2": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-PXO": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-P": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W1": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W2": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-XO": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-ANULAR": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10667,
+          "constant": false,
+          "min": 16478350.0,
+          "max": 16538200.0,
+          "sum": 176310491350.0
+        },
+        "P-JUS-BS": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKGL": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKP": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKGL": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKP": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-SDV-P": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10667,
+          "constant": true,
+          "min": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "PT-P": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10667,
+          "constant": false,
+          "min": 16318750.0,
+          "max": 16378600.0,
+          "sum": 174429337720.0
+        },
+        "QBS": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "QGL": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-JUS-CKP": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-MON-CKP": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-PDG": {
+          "missing": 10667,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 10667,
+          "constant": false,
+          "min": 117.5749,
+          "max": 117.614,
+          "sum": 1254446.9836
+        }
+      },
+      "physical_schema": {
+        "ABER-CKGL": "double",
+        "ABER-CKP": "double",
+        "ESTADO-DHSV": "double",
+        "ESTADO-M1": "double",
+        "ESTADO-M2": "double",
+        "ESTADO-PXO": "double",
+        "ESTADO-SDV-GL": "double",
+        "ESTADO-SDV-P": "double",
+        "ESTADO-W1": "double",
+        "ESTADO-W2": "double",
+        "ESTADO-XO": "double",
+        "P-ANULAR": "double",
+        "P-JUS-BS": "double",
+        "P-JUS-CKGL": "double",
+        "P-JUS-CKP": "double",
+        "P-MON-CKGL": "double",
+        "P-MON-CKP": "double",
+        "P-MON-SDV-P": "double",
+        "P-PDG": "double",
+        "PT-P": "double",
+        "P-TPT": "double",
+        "QBS": "double",
+        "QGL": "double",
+        "T-JUS-CKP": "double",
+        "T-MON-CKP": "double",
+        "T-PDG": "double",
+        "T-TPT": "double",
+        "class": "int16",
+        "state": "int16",
+        "timestamp": "timestamp[ns]"
+      }
+    },
+    {
+      "path": "dataset/6/SIMULATED_00119.parquet",
+      "event": 6,
+      "source": "simulated",
+      "well": null,
+      "bytes": 357112,
+      "sha256": "344e7541e61d2f1267a9d086fd6f78d81ba8322eae1e92df74b2a91580d1330c",
+      "git_blob": "ea45ecfe6dd78ddb3bbb84da146f072a34cc060e",
+      "series_sha256": "e787077782a056a7a557a3eb648bd597531b3506407c8251ebad5498b262c64b",
+      "rows": 26999,
+      "first": "2018-04-03T03:53:12",
+      "last": "2018-04-03T11:23:10",
+      "span_seconds": 26998.0,
+      "onset": "2018-04-03T04:23:12",
+      "last_positive": "2018-04-03T11:23:10",
+      "steady_onset": "2018-04-03T06:23:12",
+      "positive_span_seconds": 25198.0,
+      "class": {
+        "6": 17999,
+        "106": 7200,
+        "0": 1800
+      },
+      "state": {
+        "0": 26999
+      },
+      "phases": {
+        "anomaly": 17999,
+        "transient": 7200,
+        "normal": 1800
+      },
+      "timestamp_missing": 0,
+      "timestamp_duplicate_rows": 0,
+      "timestamp_backward_steps": 0,
+      "intervals_outside_1s": 0,
+      "modal_interval_seconds": 1.0,
+      "sensors": {
+        "ABER-CKGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ABER-CKP": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-DHSV": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M1": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-M2": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-PXO": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-GL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-SDV-P": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W1": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-W2": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "ESTADO-XO": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-ANULAR": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-BS": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-JUS-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": false,
+          "min": 1098221.6545454545,
+          "max": 1113460.0,
+          "sum": 30041331318.971245
+        },
+        "P-MON-CKGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-MON-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": false,
+          "min": 2122474.0,
+          "max": 2460261.621052683,
+          "sum": 65668362794.38368
+        },
+        "P-MON-SDV-P": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-PDG": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": false,
+          "min": 25276050.0,
+          "max": 25336960.0,
+          "sum": 683895907233.628
+        },
+        "PT-P": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "P-TPT": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": false,
+          "min": 17484070.0,
+          "max": 17560770.0,
+          "sum": 473901794740.6322
+        },
+        "QBS": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "QGL": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-JUS-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": false,
+          "min": 88.24639611111823,
+          "max": 88.82439390805833,
+          "sum": 2393558.8341562753
+        },
+        "T-MON-CKP": {
+          "missing": 0,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 26999,
+          "constant": false,
+          "min": 92.71731,
+          "max": 93.312368437504,
+          "sum": 2516153.361102746
+        },
+        "T-PDG": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        },
+        "T-TPT": {
+          "missing": 26999,
+          "infinite": 0,
+          "outside_declared_domain": 0,
+          "finite": 0,
+          "constant": false,
+          "min": null,
+          "max": null,
+          "sum": 0.0
+        }
+      },
+      "physical_schema": {
+        "ABER-CKGL": "double",
+        "ABER-CKP": "double",
+        "ESTADO-DHSV": "double",
+        "ESTADO-M1": "double",
+        "ESTADO-M2": "double",
+        "ESTADO-PXO": "double",
+        "ESTADO-SDV-GL": "double",
+        "ESTADO-SDV-P": "double",
+        "ESTADO-W1": "double",
+        "ESTADO-W2": "double",
+        "ESTADO-XO": "double",
+        "P-ANULAR": "double",
+        "P-JUS-BS": "double",
+        "P-JUS-CKGL": "double",
+        "P-JUS-CKP": "double",
+        "P-MON-CKGL": "double",
+        "P-MON-CKP": "double",
+        "P-MON-SDV-P": "double",
+        "P-PDG": "double",
+        "PT-P": "double",
+        "P-TPT": "double",
+        "QBS": "double",
+        "QGL": "double",
+        "T-JUS-CKP": "double",
+        "T-MON-CKP": "double",
+        "T-PDG": "double",
+        "T-TPT": "double",
+        "class": "int16",
+        "state": "int16",
+        "timestamp": "timestamp[ns]"
+      }
+    }
+  ]
+}
