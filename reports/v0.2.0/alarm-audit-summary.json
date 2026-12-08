@@ -1,0 +1,23 @@
+{
+  "events": 153,
+  "strict": 84,
+  "overlap": 108,
+  "carried": 76,
+  "misses": 69,
+  "miss_reasons": {
+    "A": 44,
+    "C": 24,
+    "B": 1
+  },
+  "macro": 0.16156462585034012,
+  "macro_wells": 7,
+  "without_well_10": [
+    1,
+    69
+  ],
+  "normal_active": 17654,
+  "normal_windows": 85977,
+  "dummy_normal_active": 85977,
+  "dummy_normal_triggers": 0,
+  "dummy_normal_windows": 85977
+}

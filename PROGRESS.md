@@ -1,5 +1,11 @@
 # EnergyIntel 开发记录
 
+## v0.2.0 Phase 0
+
+- 原 v0.1.0 产物原位保留，冻结引用在 [制品哈希清单](experiments/v0.2.0/baseline-v0.1.0.json)。复用 Python 3.12.14 和 F 盘数据，检查时 F 盘剩余约 377 GiB。
+- 重算 153 个事件的严格命中和延迟。84 个命中复现，69 个漏检的主因分别为始终未超阈 44、前序报警延续 24、连续确认不足 1。等权井检出约 16.16%。[报警复核](reports/v0.2.0/alarm-audit.md)
+- 后续跨井模型使用 [预冻结协议](experiments/v0.2.0/PROTOCOL.md)。
+
 ## Phase 0 已通过
 
 - 当前分支为 `feature/industrial-anomaly-baseline`，沿用已有本地分支。起点提交为 `29706ff`。
