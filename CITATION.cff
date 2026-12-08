@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Cite EnergyIntel and attribute the Petrobras 3W dataset and paper when using the data."
 title: EnergyIntel
-version: 0.2.0
+version: 1.0.0-rc.1
 type: software
 authors:
   - name: EnergyIntel contributors
@@ -12,5 +12,34 @@ references:
     authors:
       - name: Petrobras
     doi: 10.6084/m9.figshare.29205836.v1
-    url: https://github.com/petrobras/3W
+    url: https://github.com/petrobras/3W/tree/bfa7a6480c16fc14c81e64a5139080a1c6b80980/dataset
     version: 2.0.0
+  - type: article
+    title: "3W Dataset 2.0.0: a realistic and public dataset with rare undesirable real events in oil wells"
+    authors:
+      - family-names: Vaz Vargas
+        given-names: Ricardo Emanuel
+      - name: Afrânio José de Melo Junior
+      - name: Claudio Benevenuto de Campos Lima
+      - name: Jean Carlos Dias de Araújo
+      - name: Mateus de Araujo Fernandes
+      - name: Rogério Leite Alves Pinto
+      - name: Jader Riso Barbosa Jr
+      - name: Celso José Munaro
+      - name: Patrick Marques Ciarelli
+      - name: Flávio Miguel Varejão
+      - name: Felipe Muntzberg Barrocas
+      - name: João Neuenschwander Escosteguy Carneiro
+      - name: Matheus Lima Scramignon
+      - name: Rodrigo Castello Branco
+      - name: Tiago Pereira Siqueira
+      - name: Eduardo Toledo de Lima Junior
+      - name: Igor de Melo Nery Oliveira
+      - name: Lucas Gouveia Omena Lopes
+      - name: Lucas Pereira de Gouveia
+      - name: Guilherme Fidelis Peixer
+      - name: Jaime Andrés Lozano Cadena
+    journal: Scientific Data
+    year: 2026
+    volume: 13
+    doi: 10.1038/s41597-026-07225-z

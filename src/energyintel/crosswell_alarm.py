@@ -41,8 +41,21 @@ def freeze(project, experiment):
                 "files": {p.relative_to(project).as_posix(): {"bytes": p.stat().st_size, "sha256": digest(p)}
                           for p in paths}}
     path = experiment / "baseline-v0.1.0.json"
-    if path.exists() and read_json(path) != artifact:
-        raise ValueError("Historical artifacts differ from their frozen hashes")
+    if path.exists():
+        frozen = read_json(path)
+        if set(frozen["files"]) != set(artifact["files"]):
+            raise ValueError("Historical artifact inventory differs from the frozen record")
+        for name, actual in artifact["files"].items():
+            expected = frozen["files"][name]
+            if actual == expected:
+                continue
+            if not name.startswith(("configs/", "reports/", "docs/")):
+                raise ValueError(f"Historical artifact differs: {name}")
+            lf = (project / name).read_bytes().replace(b"\r\n", b"\n")
+            variants = (lf, lf.replace(b"\n", b"\r\n"))
+            if not any(len(value) == expected["bytes"] and
+                       hashlib.sha256(value).hexdigest() == expected["sha256"] for value in variants):
+                raise ValueError(f"Historical text differs: {name}")
     if not path.exists():
         write_json(path, artifact)
 
@@ -171,11 +184,12 @@ def diagnose(scored, raw, item, threshold, step, persistence, minimum):
             "other_reasons": "" if strict.size else "|".join(causes[1:])}
 
 
-def baseline_audit(project, raw, reports, experiment, minimum):
-    freeze(project, experiment)
+def baseline_audit(project, raw, reports, experiment, minimum, baseline=BASELINE, traces=None):
+    if baseline == BASELINE:
+        freeze(project, experiment)
     reports.mkdir(parents=True, exist_ok=True)
-    metrics = project / "results/metrics" / BASELINE
-    pred = project / "results/predictions" / BASELINE
+    metrics = project / "results/metrics" / baseline
+    pred = project / "results/predictions" / baseline
     tag = "300-robust_z"
     frozen = read_json(metrics / f"{tag}.json")
     step = frozen["window_step_seconds"]
@@ -204,8 +218,9 @@ def baseline_audit(project, raw, reports, experiment, minimum):
                                        threshold=frozen["threshold"]))
     detail = pd.DataFrame(audit)
     detail.to_csv(reports / "alarm-audit.csv", index=False)
-    (project / "results/v0.2.0").mkdir(exist_ok=True)
-    pd.concat(phase_traces, ignore_index=True).to_parquet(project / "results/v0.2.0/alarm-traces.parquet")
+    traces = traces or project / "results/v0.2.0/alarm-traces.parquet"
+    traces.parent.mkdir(parents=True, exist_ok=True)
+    pd.concat(phase_traces, ignore_index=True).to_parquet(traces)
     misses = detail[~detail["strict"]]
     counts = misses["primary_reason"].value_counts().to_dict()
     wells = detail.groupby("well")["strict"].agg(["sum", "count"])
@@ -237,7 +252,7 @@ def baseline_audit(project, raw, reports, experiment, minimum):
              "旧版新误报只计标签为正常的触发点。持续状态另计。18 项配置共享同一个固定测试集。",
              "", "| 原漏检主因 | 实例 |", "|---|---:|"]
     lines.extend(f"| {k} {v} | {counts.get(k, 0)} |" for k, v in descriptions.items())
-    lines += ["", "逐事件见 [153 个实例与阶段区间](alarm-audit.csv)。窗口级分数、阶段与报警状态"
-              "保存在 results/v0.2.0/alarm-traces.parquet。"]
+    lines += ["", f"逐事件见 [{len(detail)} 个实例与阶段区间](alarm-audit.csv)。"
+              f"窗口级分数、阶段与报警状态保存在 {traces.relative_to(project).as_posix()}。"]
     (reports / "alarm-audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return result

@@ -66,15 +66,15 @@ def physical_time(rows, phases, trace, step):
     return pd.DataFrame(records)
 
 
-def overlap_report(project, reports, rows, phases):
+def overlap_report(project, reports, rows, phases, baseline=BASELINE):
     pairs = pd.read_csv(reports / "overlap-pairs.csv")
     well_counts = []
     for well in sorted({r["well"] for r in rows}):
         shared, repeats = shared_seconds([r for r in rows if r["well"] == well])
         well_counts.append({"well": well, "shared_physical_s": shared, "redundant_file_s": repeats})
     pd.DataFrame(well_counts).to_csv(reports / "overlap-by-well.csv", index=False)
-    frozen = read_json(project / "results/metrics" / BASELINE / "300-robust_z.json")
-    trace = pd.read_parquet(project / "results/predictions" / BASELINE / "300-robust_z.parquet")
+    frozen = read_json(project / "results/metrics" / baseline / "300-robust_z.json")
+    trace = pd.read_parquet(project / "results/predictions" / baseline / "300-robust_z.parquet")
     test = set(trace["instance"])
     physical = physical_time([r for r in rows if r["path"] in test], phases, trace, 30)
     physical.to_csv(reports / "overlap-physical-test.csv", index=False)

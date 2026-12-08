@@ -34,7 +34,7 @@ def causal_scores(raw, frozen, cfg):
     return windows["timestamp"], score, leading, leading_share
 
 
-def replay(raw_root, run, plan, cfg, report, instance, well, strategy, save=True):
+def replay(raw_root, run, plan, cfg, report, instance, well, strategy, save=True, artifact_dir=None):
     if not instance:
         detail = pd.read_csv(report / "alarm-audit.csv")
         choices = detail[detail["well"].eq(well or "WELL-00010")]
@@ -74,7 +74,10 @@ def replay(raw_root, run, plan, cfg, report, instance, well, strategy, save=True
     if not save:
         return frame
     stem = path.stem + "-" + strategy
-    frame.to_csv(run.parent / f"replay-{stem}.csv", index=False)
+    artifact_dir = artifact_dir or run.parent
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    (report / "figures").mkdir(parents=True, exist_ok=True)
+    frame.to_csv(artifact_dir / f"replay-{stem}.csv", index=False)
     event = frame.loc[frame["phase"].isin(["transient", "anomaly"]), "timestamp"]
     focus = event.iloc[0] if len(event) else frame["timestamp"].iloc[0]
     lo, hi = focus - pd.Timedelta(minutes=20), focus + pd.Timedelta(minutes=30)

@@ -1,6 +1,6 @@
 [project]
 name = "energyintel"
-version = "0.2.0"
+version = "1.0.0rc1"
 description = "Reproducible offshore well anomaly detection on Petrobras 3W"
 requires-python = ">=3.12,<3.13"
 dependencies = [

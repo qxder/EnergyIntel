@@ -19,7 +19,13 @@
     "parquet_files": 2228,
     "observations": 76587318,
     "real_wells": 40,
-    "metadata_files": 6
+    "metadata_files": 6,
+    "real_phases": {
+      "normal": 14570142,
+      "unlabeled": 4028400,
+      "transient": 11003115,
+      "anomaly": 3270593
+    }
   },
   "baseline": {
     "configurations": 18,

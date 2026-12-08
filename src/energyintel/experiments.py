@@ -3,6 +3,7 @@
 import hashlib
 import json
 import subprocess
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -87,13 +88,34 @@ def git_revision():
     return found.stdout.strip() if found.returncode == 0 else None
 
 
+def relative_reference(target, root):
+    try:
+        return Path(os.path.relpath(target.resolve(), root.resolve())).as_posix()
+    except ValueError:  # Windows paths on different drives have no relative representation.
+        return target.resolve().as_posix()
+
+
+def prepared_for(run, info):
+    path = Path(info["prepared"])
+    return path if path.is_absolute() else (run / path).resolve()
+
+
 def train(prepared, results, model_filter=None, window_filter=None):
     manifest = load_prepared(prepared)
     cfg = manifest["config"]
     columns = manifest["feature_columns"]
     sources = [Path(__file__), Path(__file__).with_name("evaluation.py")]
-    signature = hashlib.sha256(manifest["signature"].encode() +
-                               b"".join(path.read_bytes() for path in sources)).hexdigest()
+    signature = hashlib.sha256((prepared / "split.json").read_bytes() +
+                               b"".join(path.read_bytes() for path in sources))
+    # Every requested model in this run shares the exact prepared inventory.
+    for partition in ("train", "validation", "test"):
+        for length in cfg["window_lengths"]:
+            with (prepared / f"{partition}-{length}.parquet").open("rb") as stream:
+                signature.update(hashlib.file_digest(stream, "sha256").digest())
+    lock = Path.cwd() / "uv.lock"
+    if lock.exists():
+        signature.update(lock.read_bytes())
+    signature = signature.hexdigest()
     models = [model_filter] if model_filter else cfg["models"]
     windows = [window_filter] if window_filter else cfg["window_lengths"]
     if set(windows) - set(cfg["window_lengths"]) or set(models) - set(cfg["models"]):
@@ -101,7 +123,7 @@ def train(prepared, results, model_filter=None, window_filter=None):
     run = results / "experiments" / signature[:16]
     run.mkdir(parents=True, exist_ok=True)
     if not (run / "run.json").exists():
-        write_json(run / "run.json", {"signature": signature, "prepared": str(prepared.resolve()),
+        write_json(run / "run.json", {"signature": signature, "prepared": relative_reference(prepared, run),
                                      "dataset_version": manifest["version"], "upstream_commit": manifest["upstream_commit"],
                                      "audit_sha256": manifest["audit_sha256"], "git_commit": git_revision(),
                                      "source_hashes": {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
@@ -110,7 +132,10 @@ def train(prepared, results, model_filter=None, window_filter=None):
                                      "split": manifest["split"]})
     for length in windows:
         estimators = baselines(cfg["seed"])
-        pending = [name for name in models if not (run / f"{length}-{name}.json").exists()]
+        pending = [name for name in models if not (
+            (run / f"{length}-{name}.json").is_file() and
+            (results / "models" / run.name / f"{length}-{name}.joblib").is_file()
+        )]
         if not pending:
             continue
         train_frame = read_windows(prepared, "train", length, columns)
@@ -167,7 +192,7 @@ def fit_baseline(run, results, manifest, train_frame, validation, estimator, nam
         "fit_windows": int(len(subset)), "fit_normal": int(subset["label"].eq(0).sum()),
         "fit_anomaly": int(subset["label"].eq(1).sum()), "train_source": "real",
         "fit_seconds": fit_seconds, "validation_infer_seconds": infer_seconds,
-        "model_bytes": model_path.stat().st_size, "model_path": str(model_path.resolve()),
+        "model_bytes": model_path.stat().st_size, "model_path": relative_reference(model_path, run),
         "parameters": estimator.get_params() if hasattr(estimator, "get_params") else {
             "center": "median", "scale": "1.4826 * MAD, std/one fallback", "aggregation": "top decile mean"
         },
@@ -183,7 +208,7 @@ def fit_baseline(run, results, manifest, train_frame, validation, estimator, nam
 
 def evaluate(run, results):
     info = json.loads((run / "run.json").read_text(encoding="utf-8"))
-    prepared = Path(info["prepared"])
+    prepared = prepared_for(run, info)
     manifest = load_prepared(prepared)
     cfg = manifest["config"]
     columns = manifest["feature_columns"]
@@ -194,14 +219,17 @@ def evaluate(run, results):
     test_frames = {}
     for config in sorted(run.glob("[0-9]*.json")):
         metrics_file = target / config.name
-        if metrics_file.exists():
+        if (metrics_file.is_file() and
+                (target / "events" / config.name).is_file() and
+                (predicted / config.with_suffix(".parquet").name).is_file()):
             continue
         record = json.loads(config.read_text(encoding="utf-8"))
         length = record["length_seconds"]
         if length not in test_frames:
             test_frames[length] = read_windows(prepared, "test", length, columns)
         frame = test_frames[length]
-        model = joblib.load(record["model_path"])
+        model_path = Path(record["model_path"])
+        model = joblib.load(model_path if model_path.is_absolute() else (run / model_path).resolve())
         with threadpool_limits(limits=4):
             start = time.perf_counter()
             scores = score(model["estimator"], record["model"],

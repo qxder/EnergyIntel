@@ -56,7 +56,7 @@ def inspect_data(root, report):
                 wells.add(well)
     return {"files": dict(files), "samples": dict(samples), "bytes": dict(sizes),
             "parquet_files": files.total(), "observations": samples.total(), "real_wells": len(wells),
-            "metadata_files": len(paths) - len(rows)}
+            "metadata_files": len(paths) - len(rows), "real_phases": report["by_source"]["real"]["phases"]}
 
 
 def classify(labels, scores, threshold):

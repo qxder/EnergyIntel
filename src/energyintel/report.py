@@ -13,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from energyintel.data import VERSION, invalid_sensor, read_config, write_json
+from energyintel.experiments import prepared_for
 
 
 def load_results(run, metrics):
@@ -184,7 +185,7 @@ def research_report(run, results, audit_file, root, output, sql_dir):
     case_text = (f"案例井为 {case['well']}，事件 {case['event']}，"
                  f"从标注起始到首次有效告警 {case['delay_seconds']:.0f} 秒。"
                  f" [检测图](figures/real-detection-case.png)" if case else "所选模型没有可绘制的成功检测。")
-    prepared = json.loads((Path(info["prepared"]) / "split.json").read_text(encoding="utf-8"))
+    prepared = json.loads((prepared_for(run, info) / "split.json").read_text(encoding="utf-8"))
     counts = {part: dict(sorted(Counter(i["event"] for i in group).items())) for part, group in split.items()}
     event_coverage = "\n".join(f"| {event} | " + " | ".join(str(counts[part].get(event, 0)) for part in split) + " |"
                                for event in sorted(map(int, audit["events"])))

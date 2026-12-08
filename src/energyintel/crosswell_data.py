@@ -112,20 +112,30 @@ def raw_frame(raw, item, columns):
     return pq.read_table(raw / item["path"], columns=columns).to_pandas(ignore_metadata=True)
 
 
-def cache_windows(project, raw, audit_file, rows, cfg, results):
-    old = project / "data/processed" / PREPARED
+def cache_windows(project, raw, audit_file, rows, cfg, results, prepared=None):
+    old = prepared or project / "data/processed" / PREPARED
     _, phases, sensors = read_config(raw)
     config = read_json(old / "split.json")
     if cfg["step"] != config["config"]["step_seconds"]:
         raise ValueError("Window grid differs from the historical cache")
+    if config["audit_sha256"] != digest(audit_file):
+        raise ValueError("Prepared windows and audit come from different snapshots")
     algorithm = Path(__file__).with_name("features.py")
     proof = {"audit_sha256": digest(audit_file), "feature_code_sha256": digest(algorithm),
              "recipe_sha256": digest(Path(__file__)), "feature_config": header_config(config),
              "baseline_split_sha256": digest(old / "split.json"), "sensors": list(sensors),
-             "source": COMMIT}
+             "data_code_sha256": digest(Path(__file__).with_name("data.py")), "source": COMMIT,
+             "source_windows": {f"{part}-{length}.parquet": digest(old / f"{part}-{length}.parquet")
+                                for part in config["split"] for length in cfg["windows"]}}
     run = results / ("features-" + hashlib.sha256(str(proof).encode()).hexdigest()[:12])
-    if (run / "complete.json").exists():
-        return run
+    marker = run / "complete.json"
+    if marker.is_file():
+        recorded = read_json(marker)
+        if (all(recorded.get(k) == v for k, v in proof.items()) and
+                all((run / name).is_file() and digest(run / name) == sha
+                    for name, sha in recorded["outputs"].items())):
+            return run
+        raise ValueError(f"Window cache no longer matches its receipt: {run}")
     run.mkdir(parents=True, exist_ok=True)
     base_sensors = config["selected_sensors"]
     extra = [name for name in sensors if name not in base_sensors]
@@ -185,7 +195,9 @@ def cache_windows(project, raw, audit_file, rows, cfg, results):
         raise ValueError("Phase cache does not cover the real inventory")
     write_json(run / "phase-runs.json", phase_runs)
     pd.concat(samples, ignore_index=True).to_parquet(run / "sensor-samples.parquet", index=False)
-    write_json(run / "complete.json", {**proof, "feature_seconds": perf_counter() - begin})
+    products = [*proof["source_windows"], "phase-runs.json", "sensor-samples.parquet"]
+    write_json(marker, {**proof, "feature_seconds": perf_counter() - begin,
+                        "outputs": {name: digest(run / name) for name in products}})
     return run
 
 

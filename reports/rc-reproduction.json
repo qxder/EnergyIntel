@@ -1,0 +1,23 @@
+{
+  "scope": "independent Windows CPU reproduction from a source archive in a separate workspace and offline locked environment",
+  "release": "1.0.0rc1",
+  "python": "3.12.14",
+  "data": "local official Parquet files linked into the isolated workspace and audited there",
+  "prepared_run": "6c317371ae56016e",
+  "prepared_bytes": 295950339,
+  "baseline_run": "d3e5c28430aed56a",
+  "baseline_models": ["300-robust_z", "300-dummy"],
+  "baseline_elapsed_seconds_after_prepare": 20.361452,
+  "baseline_robust_z_window_and_event_metrics_exact": true,
+  "baseline_robust_z_prediction_frame_exact": true,
+  "nested_pilot_run": "35f1fae5890638a1",
+  "fold": 1,
+  "fold_configurations": [
+    {"model": "dummy", "window": 300, "metrics_exact": true, "wall_s": 6.8727067},
+    {"model": "hist_gradient_boosting", "window": 300, "metrics_exact": true, "wall_s": 49.8179190},
+    {"model": "random_forest", "window": 300, "metrics_exact": true, "wall_s": 17.6270836},
+    {"model": "robust_z", "window": 300, "metrics_exact": true, "wall_s": 7.7941819},
+    {"model": "robust_z", "window": 60, "metrics_exact": true, "wall_s": 6.6334785},
+    {"model": "robust_z", "window": 900, "metrics_exact": true, "wall_s": 5.8411489}
+  ]
+}

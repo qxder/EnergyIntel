@@ -249,9 +249,27 @@ def summary(frame, rows, threshold):
 def run_id(cache, plan_file, config_file):
     paths = [cache / "complete.json", plan_file, config_file, Path(__file__),
              Path(__file__).with_name("crosswell_alarm.py"), Path(__file__).with_name("experiments.py"),
+             Path(__file__).with_name("evaluation.py"),
              Path(__file__).parents[2] / "uv.lock"]
     hashes = {p.name: digest(p) for p in paths}
-    return hashlib.sha256(str(hashes).encode()).hexdigest()[:16], hashes
+    receipt = read_json(cache / "complete.json")
+    receipt.pop("feature_seconds", None)
+    hashes["feature_inventory"] = hashlib.sha256(
+        repr(sorted(receipt.items())).encode()
+    ).hexdigest()
+    identity = {**hashes, "complete.json": hashes["feature_inventory"]}
+    return hashlib.sha256(str(identity).encode()).hexdigest()[:16], hashes
+
+
+def configuration_complete(path):
+    metrics = path / "metrics.json"
+    if not metrics.is_file() or not (path / "model.joblib").is_file() or not (path / "calibration.json").is_file():
+        return False
+    policies = read_json(metrics)["strategies"]
+    return bool(policies) and all(
+        (path / f"{policy}-predictions.parquet").is_file() and (path / f"{policy}-events.json").is_file()
+        for policy in policies
+    )
 
 
 def run_nested(cache, plan, plan_file, config_file, rows, cfg, results, folds, stage):
@@ -273,7 +291,7 @@ def run_nested(cache, plan, plan_file, config_file, rows, cfg, results, folds, s
             for _, model, mode in (x for x in configs if x[0] == length):
                 tag = f"fold{fold['id']}-{length}-{model}-{mode}"
                 path = out / tag
-                if (path / "metrics.json").exists():
+                if configuration_complete(path):
                     continue
                 path.mkdir(exist_ok=True)
                 begin = perf_counter()
@@ -339,12 +357,16 @@ def execute_config(frame, rows, fold, sensors, model, mode, length, phases, cfg,
                                                               stats["negative_windows"])}
         metrics[name] = {"overall": summary(trace, events, policy["threshold"]), "wells": per_well,
                          "by_missing": by_missing, "policy": policy}
-    import psutil
-
-    mem = psutil.Process().memory_info()
+    try:
+        import psutil
+    except ImportError:
+        mem = None
+    else:
+        mem = psutil.Process().memory_info()
     write_json(path / "metrics.json", {"fold": fold["id"], "window": length, "model": model, "mode": mode,
                "features": columns, "test_wells": fold["test"], "wall_seconds": perf_counter() - begin,
-               "process_rss_bytes": mem.rss, "process_peak_rss_bytes": getattr(mem, "peak_wset", None),
+               "process_rss_bytes": getattr(mem, "rss", None),
+               "process_peak_rss_bytes": getattr(mem, "peak_wset", None),
                "fold_feature_frame_bytes": memory, "seconds_fit": final["fit_seconds"] + sum(
                    inner["fit_seconds"] for inner in inner_fits), "test_score_seconds": inference,
                "model_bytes": (path / "model.joblib").stat().st_size, "strategies": metrics})

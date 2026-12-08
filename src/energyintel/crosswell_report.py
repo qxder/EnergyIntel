@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from energyintel.crosswell import ABLATIONS, CORE, safe_ratio
-from energyintel.crosswell_alarm import read_json
+from energyintel.crosswell_alarm import BASELINE, read_json
 from energyintel.crosswell_diagnostics import distribution, overlap_report, physical_time
 from energyintel.data import read_config, write_json
 from energyintel.evaluation import binary_metrics
@@ -281,9 +281,9 @@ def figures(output, well, folds, agg, grids, profiles, shifts, paired_wells):
     save(fig, "outer-fold-performance.png")
 
 
-def cases(project, raw, reports, run, cfg):
+def cases(project, raw, reports, run, cfg, traces=None):
     detail = pd.read_csv(reports / "alarm-audit.csv")
-    scored = pd.read_parquet(project / "results/v0.2.0/alarm-traces.parquet")
+    scored = pd.read_parquet(traces or project / "results/v0.2.0/alarm-traces.parquet")
     _, phase_map, _ = read_config(raw)
     out = []
     carried = detail.loc[detail["primary_reason"].eq("C")].iloc[0]
@@ -345,7 +345,7 @@ def cases(project, raw, reports, run, cfg):
     return out
 
 
-def build(project, raw, reports, run, cache, plan, audit, rows, cfg):
+def build(project, raw, reports, run, cache, plan, audit, rows, cfg, baseline=BASELINE, traces=None):
     folds, wells, grids, slices, groups, raw_metrics = collect(run, cfg)
     overall = aggregate(groups, folds, wells, cfg)
     deltas = paired(wells, cfg)
@@ -361,13 +361,13 @@ def build(project, raw, reports, run, cache, plan, audit, rows, cfg):
     physical_time(rows, phases, trace, cfg["step"]).to_csv(reports / "crosswell-physical-time.csv", index=False)
     scores = trace.groupby(["well", "label"])[["raw_score", "score"]].quantile([.1, .5, .9])
     scores.to_csv(reports / "well-score-quantiles.csv")
-    overlap_report(project, reports, rows, phases)
+    overlap_report(project, reports, rows, phases, baseline)
     profile, distances = distribution(cache, plan, audit, rows, reports, well_main)
     w = wells.query("window == 300 and mode == 'M0'").pivot(
         index=["well", "model"], columns="strategy", values="strict_rate")
     paired_wells = w.drop(columns="T0").subtract(w["T0"], axis=0).stack(future_stack=True).rename("delta").reset_index()
     figures(reports / "figures", wells, folds, overall, grids, profile, distances, paired_wells)
-    case_links = cases(project, raw, reports, run, cfg)
+    case_links = cases(project, raw, reports, run, cfg, traces)
     active = overall.query("window == 300 and mode == 'M0'")
     baseline = active[(active["model"] == "robust_z") & (active["strategy"] == "T0")].iloc[0]
     dummy = active[(active["model"] == "dummy") & (active["strategy"] == "T0")].iloc[0]
@@ -421,7 +421,9 @@ def build(project, raw, reports, run, cache, plan, audit, rows, cfg):
     fit = sum(rec["seconds_fit"] for rec in raw_metrics)
     wall = sum(rec["wall_seconds"] for rec in raw_metrics)
     peaks = [r["process_peak_rss_bytes"] for r in raw_metrics if r["process_peak_rss_bytes"]]
-    peak = max(peaks, default=max(r["process_rss_bytes"] for r in raw_metrics))
+    readings = [r["process_rss_bytes"] for r in raw_metrics if r["process_rss_bytes"]]
+    peak = max(peaks or readings, default=None)
+    memory = f"{peak / 2**30:.2f} GiB" if peak is not None else "未采集"
     disk = sum(f.stat().st_size for f in run.rglob("*") if f.is_file())
     cache_bytes = sum(f.stat().st_size for f in cache.glob("*") if f.is_file())
     main_columns = ["window", "model", "average_precision", "pr_auc", "roc_auc", "f1", "prevalence",
@@ -465,7 +467,7 @@ def build(project, raw, reports, run, cache, plan, audit, rows, cfg):
 
 ## 数据与代码复现
 
-固定上游提交为 {audit['upstream_commit']}。运行 {run.name} 复用既有 10 个测点的窗口特征，并扩展其他 17 个测点后逐折训练。共 {len(raw_metrics)} 个折与模型配置，{len(folds)} 个折外策略结果。拟合及训练分数参考计算累计 {fit:.1f} 秒，配置总计 {wall:.1f} 秒，测得进程峰值工作集 {peak / 2**30:.2f} GiB，运行制品 {disk / 2**20:.1f} MiB，特征缓存 {cache_bytes / 2**20:.1f} MiB。资源统计不含已存在的数据集和原实验制品。 [复现步骤](../../PROGRESS.md) · [Petrobras 3W 数据论文](https://doi.org/10.1038/s41597-026-07225-z)
+固定上游提交为 {audit['upstream_commit']}。运行 {run.name} 复用既有 10 个测点的窗口特征，并扩展其他 17 个测点后逐折训练。共 {len(raw_metrics)} 个折与模型配置，{len(folds)} 个折外策略结果。拟合及训练分数参考计算累计 {fit:.1f} 秒，配置总计 {wall:.1f} 秒，进程工作集 {memory}，运行制品 {disk / 2**20:.1f} MiB，特征缓存 {cache_bytes / 2**20:.1f} MiB。资源统计不含已存在的数据集和原实验制品。 [复现步骤](../../PROGRESS.md) · [Petrobras 3W 数据论文](https://doi.org/10.1038/s41597-026-07225-z)
 """
     (reports / "research-report.md").write_text(intro, encoding="utf-8")
     write_json(reports / "run-summary.json", {"run": run.name, "run_git": protocol["git"],

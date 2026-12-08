@@ -16,7 +16,10 @@ def binary_metrics(labels, scores, threshold):
     known = labels >= 0
     y, s = labels[known], scores[known]
     prediction = s >= threshold
-    tn, fp, fn, tp = (int(n) for n in confusion_matrix(y, prediction, labels=[0, 1]).ravel())
+    tn, fp, fn, tp = (
+        (int(n) for n in confusion_matrix(y, prediction, labels=[0, 1]).ravel())
+        if len(y) else (0, 0, 0, 0)
+    )
     positive, negative = tp + fn, tn + fp
     both = bool(positive and negative)
     recall = divide(tp, positive)
