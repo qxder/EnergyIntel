@@ -1,66 +1,60 @@
-# EnergyIntel
+﻿# EnergyIntel
 
-EnergyIntel 使用 Petrobras 发布的 3W Dataset 2.0.0 研究海上油井异常检测。这是独立学习与研究项目，与 Petrobras 无官方合作关系。
+基于 Petrobras 3W 公开数据的海上油井异常检测、跨井泛化与报警校准研究。
 
-## v0.2.0 跨井泛化
+[English README](README.md) · [最终研究报告](reports/final-research-report.md) · [独立复核](docs/final-review-summary.md)
 
-使用既有 v0.1.0 制品，从仓库根目录执行。首折通过后可运行全体外折，已验证的配置会复用。
+**研究发布候选版 1.0.0-rc.1。** 原 8 井测试中，300 秒 Robust Z 的 AP 为 **0.860**，84 个严格命中有 **83 个来自同一口井**。40 井四折回顾性研究中，同一评分下的 T1 将等权井严格检出率从 **22.4% 提至 65.1%**，正常窗报警占用从 **62.9% 降至 2.6%**。合并后每正常小时新误报 **0.515 次**，超过 **0.3 次**的研究预算。只有 **2/4** 外折同时满足两项预算。
 
-```powershell
-$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
-uv sync --locked --python 3.12
-uv run --locked energyintel crosswell audit
-uv run --locked energyintel crosswell overlap
-uv run --locked energyintel crosswell prepare
-uv run --locked energyintel crosswell core --fold 1
-uv run --locked energyintel crosswell core
-uv run --locked energyintel crosswell ablation
-uv run --locked energyintel crosswell report
-uv run --locked energyintel crosswell explain
-uv run --locked energyintel crosswell replay --well WELL-00010 --strategy T3
-```
+![40 口测试井的严格事件检出率，括号标明文件事件数](reports/release-figures/05-well-detection.png)
 
-[v0.2.0 验收](docs/validation-v0.2.0.md) · [跨井研究](reports/v0.2.0/research-report.md) · [冻结协议](experiments/v0.2.0/PROTOCOL.md) · [面试练习](docs/interview-guide.zh-CN.md)
+## 研究问题与方法
 
-## v0.1.0 基线复现
+评分及阈值在换井后是否稳定？传感器缺失本身能携带多少排序信息？如何在同时考虑新误报和持续占用时评价报警？流程从固定版本文件校验开始，按井划分后构造因果窗口和内折校准，再报告外折逐窗、逐事件、逐井及报警负担。 [流程图](reports/release-figures/01-workflow.png) · [方法审计](docs/methodology-audit.md) · [评价协议](docs/evaluation-protocol.md)
 
-在 Windows PowerShell 中运行下列命令。uv 环境和缓存保留在项目所在磁盘。
+Petrobras 3W Dataset 2.0.0 固定于 `bfa7a6480c16fc14c81e64a5139080a1c6b80980`，实读 2,228 个 Parquet、76,587,318 条观测、40 口真实匿名井。模型使用真实实例。 [固定上游](https://github.com/petrobras/3W/tree/bfa7a6480c16fc14c81e64a5139080a1c6b80980/dataset) · [数据质量图](reports/release-figures/02-dataset.png)
+
+| 实验 | 实测结果 |
+|---|---|
+| 固定划分基线 | 300 秒 Robust Z，AP 0.860、F1 0.830、严格命中 84/153。 |
+| 原漏检审计 | 未超阈 44，既有报警延续 24，确认不足 1。 |
+| 跨井策略对照 | 同一评分下，T0 与 T1 严格命中从 102/482 到 176/482，宏平均覆盖 33 个有异常标注的井。 |
+| 缺失模式 | 仅缺失率的 Random Forest AP 0.670，严格命中 1/482。 |
+
+## Windows 快速开始
+
+在已授权的克隆或本地工作区根目录运行 PowerShell。
 
 ```powershell
 $env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
 uv sync --locked --python 3.12
 uv run --locked energyintel data download
-uv run --locked energyintel data verify-samples
-uv run --locked energyintel data download --full
-uv run --locked energyintel data audit
-uv run --locked energyintel data explore
-uv run --locked energyintel data sql
-uv run --locked energyintel data prepare
-uv run --locked pytest --basetemp data/test-tmp -p no:cacheprovider
+uv run --locked energyintel data verify-samples --output reports/reproduced/feasibility.json
+uv run --locked energyintel data audit --scope sample --output reports/reproduced/data-audit-sample.json
+uv run --locked energyintel data sql --audit reports/reproduced/data-audit-sample.json --output reports/reproduced/sql-sample
 ```
 
-`data download` 默认获取小样本和官方配置。全量下载使用同一固定提交，重试时复用哈希校验通过的本地文件。下载明细保存在 `data/raw/3w/`，实读记录见 [Phase 0 验证](reports/data-feasibility.json)，阶段状态见 [开发记录](PROGRESS.md)。
+训练需要完整固定快照。复现说明包含官方归档下载、基线准备与训练、四折研究、消融和图表。 [复现说明](docs/reproducibility.md) · [SQL 导读](sql/README.zh-CN.md)
 
-单文件下载较慢时，可将官方 GitHub 固定提交快照保存到 F 盘，再使用 `data download --full --archive <快照路径>`。导入按固定 Git 树校验，范围包含数据与必要元数据。 [官方固定快照](https://codeload.github.com/petrobras/3W/tar.gz/bfa7a6480c16fc14c81e64a5139080a1c6b80980)
-
-## 真实油井实验
-
-将 `data prepare` 输出的目录传给训练命令。现有运行的特征目录如下。按模型或窗口继续训练时，可指定 `--model` 或 `--window`。实验 ID 内已有完成记录会被复用。
+已有原始本地归档时，可回放历史记录并输出到独立目录。 [历史回放图](reports/v0.2.0/figures/replay-WELL-00010_20171218180131-T3.png)
 
 ```powershell
-$prepared = 'data/processed/4d35559712bfbbca'
-uv run --locked energyintel train --prepared $prepared
+uv run --locked energyintel crosswell replay --run results/v0.2.0/3a141b78a8ca8cc3 --instance dataset/2/WELL-00010_20171218180131.parquet --strategy T3 --output reports/reproduced/replay
 ```
 
-将训练输出的目录设置为 `$run`。训练阶段在独立验证井确定阈值和报警连续窗口数，评估阶段读取测试井特征。
+## 目录与学习
 
-```powershell
-$run = 'results/experiments/14f599e0cf334195'
-uv run --locked energyintel evaluate --run $run
-uv run --locked energyintel compare --run $run
-uv run --locked energyintel report --run $run
-```
+| 目录 | 内容 |
+|---|---|
+| `src/energyintel/` | 读数、特征、训练、报警和回放 |
+| `configs/`、`experiments/` | 配置、分组及冻结协议 |
+| `reports/`、`notebooks/` | 原报告、最终图表和已执行的 EDA |
+| `sql/`、`tests/`、`docs/` | SQL、离线测试和学习材料 |
 
-研究结果、SQL 和独立练习见 [验收记录](docs/validation-v0.1.0.md) · [研究报告](reports/research-report.md) · [SQL 指南](sql/README.zh-CN.md) · [学习手册](docs/learning-guide.zh-CN.md)。
+[学习手册](docs/learning-guide.zh-CN.md) · [18 步代码导读](docs/code-walkthrough.zh-CN.md) · [30 道面试问题](docs/interview-guide.zh-CN.md) · [简历草稿](docs/resume-project.zh-CN.md)
 
-原始数据适用 CC BY 4.0，项目原创代码适用 MIT。使用数据时，请引用 Petrobras 3W Project 和 Vaz Vargas 等人的 Scientific Data 论文。 [官方版本及许可](https://github.com/petrobras/3W/tree/bfa7a6480c16fc14c81e64a5139080a1c6b80980/dataset) · [官方引用](https://github.com/petrobras/3W/blob/bfa7a6480c16fc14c81e64a5139080a1c6b80980/CITATION.md) · [数据论文](https://doi.org/10.1038/s41597-026-07225-z)
+## 限制、引用与许可
+
+单一公开快照的回顾性研究。模拟增强未执行，外部油田验证和实际生产部署仍未验证。报警指向已记录异常，告警预算用于研究比较。
+
+请引用 EnergyIntel、Petrobras 3W 与数据论文。原创代码采用 MIT。原数据和本项目数据衍生图表适用 CC BY 4.0 的署名要求。 [引用文件](CITATION.cff) · [数据论文](https://doi.org/10.1038/s41597-026-07225-z) · [许可](LICENSE) · [归属说明](NOTICE)

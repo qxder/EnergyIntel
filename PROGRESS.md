@@ -6,6 +6,13 @@
 - 使用独立的逐窗报警状态机从预测重算 18 个历史基线和 96 项折外评价，复现主要汇总。记录在 [RC 审计 JSON](reports/rc-audit.json)。
 - 旧研究报告与历史制品保留。RC 的代码修复和复现产物分开记录。
 
+## v1.0.0 RC 交付
+
+- 当前候选为 `1.0.0-rc.1`，Python 包为 `1.0.0rc1`。40 项本地测试通过。另在 F 盘隔离目录用锁定环境复现真实数据准备和两个基线，300 秒 Robust Z 逐窗预测及评价精确等于归档，首外折六配置策略指标同样一致。
+- [统一研究报告](reports/final-research-report.md) · [验收记录](docs/validation-v1.0.0-rc.md) · [最终审核摘要](docs/final-review-summary.md) · [发布候选说明](RELEASE_NOTES_v1.0.0.md)
+- 审计提交为 `354a2e5`，工程复现修复为 `5c93ad7`。归档报告和历史回放已向独立目录重建，历史制品保持原位。
+- 再次审核时，从项目根目录执行 `uv run --locked python scripts/verify_research.py` 复算现有归档，并遵循 [隔离复现说明](docs/reproducibility.md) 生成单独产物。等待发布者人工核对。
+
 ## v0.2.0 Phase 0
 
 - 原 v0.1.0 产物原位保留，冻结引用在 [制品哈希清单](experiments/v0.2.0/baseline-v0.1.0.json)。复用 Python 3.12.14 和 F 盘数据，检查时 F 盘剩余约 377 GiB。

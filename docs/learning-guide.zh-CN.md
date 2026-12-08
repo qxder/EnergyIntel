@@ -1,5 +1,7 @@
 # EnergyIntel 学习手册
 
+初学者先读 [18 步代码导读](code-walkthrough.zh-CN.md)，依次完成读数、SQL、滑窗和报警练习。能解释数据分母后再尝试独立训练。 [30 道面试问题](interview-guide.zh-CN.md#问题)
+
 当前代码可以复现官方数据获取、PyArrow 文件读取、数据质量分析与 DuckDB 查询。以下练习使用已经验证的官方样本。
 
 | 知识点 | 项目中的作用 | 练习与自查 |
