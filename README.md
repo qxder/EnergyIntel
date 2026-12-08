@@ -1,10 +1,10 @@
 ﻿# EnergyIntel
 
-Cross-well generalization and alarm calibration for offshore well anomaly detection using the public Petrobras 3W Dataset.
+Independent and reproducible research on cross-well anomaly detection using the Petrobras 3W Dataset.
 
 [中文 README](README.zh-CN.md) · [Final study](reports/final-research-report.md) · [Independent review](docs/final-review-summary.md)
 
-**Research release candidate 1.0.0-rc.1.** On the original eight-well test set, 300-second Robust Z reached AP **0.860**, yet **83 of 84** strict event detections came from one well. The retrospective study evaluated 40 wells across four outer folds. For the same held-out scores, T1 raised mean well-level detection from **22.4% to 65.1%** and reduced normal-window alarm occupancy from **62.9% to 2.6%**. Its **0.515 new alarms per normal hour** exceeded the **0.3/h** research budget. Only **2/4** outer folds met both budgets.
+**v1.0.0 Research Release.** On the original eight-well test set, 300-second Robust Z reached AP **0.860**, and **83 of 84** strict event detections came from one well. The retrospective study evaluated 40 wells across four outer folds. For the same held-out scores, T1 raised mean well-level detection from **22.4% to 65.1%** and reduced normal-window alarm occupancy from **62.9% to 2.6%**. Its **0.515 new alarms per normal hour** exceeded the **0.3/h** research budget. Only **2/4** outer folds met both budgets.
 
 ![Held-out strict event detection by well, with event denominators](reports/release-figures/05-well-detection.png)
 

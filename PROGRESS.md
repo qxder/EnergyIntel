@@ -1,5 +1,13 @@
 # EnergyIntel 开发记录
 
+## v1.0.0 Research Release 本地准备
+
+- RC 人工文档审核已通过。正式版包及引文版本统一为 1.0.0，发布说明见 [Release Notes](RELEASE_NOTES_v1.0.0.md)。
+- 40 项 CPU 测试复验通过。双语 README 与审核摘要的结果和预算一致。九张 PNG 均可解码，九张 SVG 均可解析，研究报告逐一引用。
+- 项目继续使用 EnergyIntel contributors 集体署名。3W 数据集存档署名与数据论文作者按照各自 DOI 元数据核对。原创代码 MIT，原数据及署名衍生结果 CC BY 4.0。
+- 本地全部 Git 对象的常见凭据及私人路径模式扫描无命中。可发布历史的最大对象为 837,536 字节的 EDA Notebook，无原始数据、模型权重及私有配置。一份约 19.15 MiB 的既有不可达数据审计 JSON 仅保留在本地对象库。
+- 历史验收中的全量审计 JSON 是本地产物，该链接在运行全量数据审计后可用。报警预算和外部泛化限制已披露。 [复现说明](docs/reproducibility.md) · [审核摘要](docs/final-review-summary.md)
+
 ## v1.0.0 RC 独立复核
 
 - 起点为当前分支的 `d4ddf53`。原 v0.1.0 制品通过冻结清单核对，2,228 个原始 Parquet 逐个核验 SHA-256、Git blob 和行数。

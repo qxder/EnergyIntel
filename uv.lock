@@ -145,7 +145,7 @@ wheels = [
 
 [[package]]
 name = "energyintel"
-version = "1.0.0rc1"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },

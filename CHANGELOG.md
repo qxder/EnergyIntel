@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 — Research Release
+
+- Finalized the independently verified research package on cross-well anomaly detection using the Petrobras 3W Dataset.
+- Unified the package, citation metadata and bilingual README at version 1.0.0 after the manual RC documentation review.
+- Verified all 40 CPU tests, relative links, nine PNG/SVG figure pairs, attribution and the publishable Git history. Preserved the archived experiments and evaluation protocol.
+- Documented the remaining alarm-budget shortfall, the retrospective evaluation scope and the limitations on external generalization.
+
 ## 1.0.0-rc.1 — 2026-12-08
 
 - Independently verified the pinned raw inventory, all 18 fixed-split configurations and 96 retrospective policy evaluations.

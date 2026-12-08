@@ -69,6 +69,8 @@ uv run --locked energyintel crosswell replay --prepared $prepared --baseline-run
 
 One outer fold is a pilot. Reporting the full study requires all four folds, including ablations. Keep an existing checkout's historical outputs separate. To re-render the archived study with its local artifacts, select `--run results/v0.2.0/3a141b78a8ca8cc3` explicitly and use a copy of the archived report directory as `--output`. The model weights, prepared features, full raw data and per-window predictions stay local.
 
+The historical v0.1.0 acceptance record links to the generated full audit JSON. A clean checkout acquires that file by running `energyintel data audit` on the complete pinned snapshot. The tracked Markdown summary is available immediately. [Audit summary](../reports/data-audit.md)
+
 ### Verified isolated run
 
 A separate source snapshot and venv on F were used. Existing official files were linked and read without modifying them. The isolated run regenerated the complete audit and window features, ran DuckDB and fit the 300 s Robust Z and Dummy. Training both, evaluating and regenerating the baseline report took 20.36 s after feature preparation. The representative Robust Z reproduced the exact stored prediction table and all evaluated metrics, including 84/153 strict hits, AP 0.860 and F1 0.830. The six first-fold configurations reproduced all archived policy metrics exactly. The archived full cross-well run took 521.3 s summed across configurations, with 3.69 GiB process peak memory and about 417 MiB of run artifacts plus 451.5 MiB of extended features. [Acceptance record](validation-v1.0.0-rc.md)
