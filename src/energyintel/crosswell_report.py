@@ -92,6 +92,8 @@ def aggregate(groups, folds, wells, cfg):
             "prevalence": safe_ratio(tp + fn, tp + fn + fp + tn),
             "strict": int(f["strict"].sum()), "events": int(f["events"].sum()),
             "missed": int(f["missed"].sum()), "overlap": int(f["overlap"].sum()),
+            "event_recall_micro": safe_ratio(f["strict"].sum(), f["events"].sum()),
+            "event_overlap_micro": safe_ratio(f["overlap"].sum(), f["events"].sum()),
             "carried": int(f["carried"].sum()),
             "scorable_events": int(f["scorable_events"].sum()),
             "macro": interval["mean"], "macro_wells": interval["n"], "macro_low": interval["low"],
@@ -102,10 +104,12 @@ def aggregate(groups, folds, wells, cfg):
             "false_per_hour": safe_ratio(f["normal_triggers"].sum() * 3600, f["normal_seconds"].sum()),
             "occupancy": safe_ratio(sum(r["normal_alarm_windows"] for r in events), tn + fp),
             "normal_alarm_seconds": int(f["normal_alarm_seconds"].sum()),
+            "normal_time_alarm_share": safe_ratio(f["normal_alarm_seconds"].sum(), f["normal_seconds"].sum()),
             "unknown_alarm_seconds": int(f["unknown_alarm_seconds"].sum()),
             "unknown_seconds": int(f["unknown_seconds"].sum()),
             "unscorable_seconds": int(f["unscorable_seconds"].sum()),
-            "fully_active_files": int(f["fully_active_files"].sum()),
+            "fully_active_files": int(f["fully_active_files"].sum()), "files": int(f["files"].sum()),
+            "fully_active_file_share": safe_ratio(f["fully_active_files"].sum(), f["files"].sum()),
             "merged_episodes": int(f["merged_episodes"].sum()), "events_with_delay": len(delay),
             "delay_p50": float(np.median(delay)) if delay else None,
             "delay_p90": float(np.quantile(delay, .9)) if delay else None,
@@ -129,6 +133,40 @@ def paired(wells, cfg):
             comparisons.append({"model": model, "strategy": strategy, **interval,
                                 "better_wells": int((delta > 0).sum()), "worse_wells": int((delta < 0).sum())})
     return pd.DataFrame(comparisons)
+
+
+def stratified_ablation(groups, reports):
+    well_slices, event_slices = [], []
+    for (window, model, mode, strategy), paths in sorted(groups.items()):
+        if window != 300 or strategy != "T0" or model not in {"robust_z", "random_forest"}:
+            continue
+        for path in paths:
+            threshold = read_json(path / "calibration.json")["policies"]["T0"]["threshold"]
+            trace = pd.read_parquet(path / "T0-predictions.parquet")
+            label = {"model": model, "mode": mode, "fold": int(path.name.split("-")[0][4:])}
+            for well, frame in trace.groupby("well"):
+                for name, mask in (("at_most_25", frame["missing"].le(.25)), ("above_25", frame["missing"].gt(.25))):
+                    p = frame[mask]
+                    v = binary_metrics(p["label"].to_numpy(), p["score"].to_numpy(), threshold)
+                    prevalence = safe_ratio(v["positive_windows"], v["labeled_windows"])
+                    ap = v["average_precision"]
+                    well_slices.append({**label, "well": well, "slice": name, **v, "prevalence": prevalence,
+                          "ap_lift": ap - prevalence if ap is not None and prevalence is not None else None,
+                          "occupancy": safe_ratio(int((p["alarm"] & p["label"].eq(0)).sum()), v["negative_windows"])})
+            event_missing = trace[trace["label"].eq(1)].groupby("instance")["missing"].mean()
+            for event in read_json(path / "T0-events.json"):
+                if not event["event_labeled"]:
+                    continue
+                fraction = event_missing.get(event["instance"], np.nan)
+                level = "unscorable" if pd.isna(fraction) else ("above_25" if fraction > .25 else "at_most_25")
+                event_slices.append({**label, "well": event["well"], "instance": event["instance"],
+                                     "slice": level, "missing_fraction": fraction,
+                                     "strict": event["strict"], "overlap": event["overlap"]})
+    events = pd.DataFrame(event_slices)
+    events.to_csv(reports / "event-missingness-slices.csv", index=False)
+    pd.DataFrame(well_slices).to_csv(reports / "well-missingness-slices.csv", index=False)
+    return events.groupby(["model", "mode", "slice"], as_index=False).agg(
+        events=("instance", "size"), strict=("strict", "sum"), overlap=("overlap", "sum"))
 
 
 def table(rows, columns):
@@ -325,7 +363,7 @@ def build(project, raw, reports, run, cache, plan, audit, rows, cfg):
     ab_cols = ["model", "mode", "average_precision", "prevalence", "AP_minus_prevalence",
                "macro_ap", "strict", "events", "macro", "occupancy", "false_per_hour"]
     ab_summary = table(ablation, ab_cols)
-    counts = slices.groupby(["model", "mode", "slice"])[["positive_windows", "negative_windows", "labeled_windows"]]
+    event_slices = stratified_ablation(groups, reports)
     count_300 = slices.query("window == 300 and strategy == 'T0' and model == 'robust_z' and mode == 'M0'")
     slice_story = []
     for label, group in count_300.groupby("slice"):
@@ -338,7 +376,11 @@ def build(project, raw, reports, run, cache, plan, audit, rows, cfg):
         "每折用当折训练井选择相应测点，测试缺失分层使用该折 M0 测点。"
         "M1 仍可能通过填补特征间接获得缺失模式。M2 的 AP 说明缺失信息可预测标签，"
         "也可能反映采集配置、井和事件构成的关联。\n\n" + ab_summary + "\n\n" +
-        "\n".join(slice_story) + "\n\n[按折缺失分层与 Precision、Recall](test-missingness-slices.csv)"
+        "\n".join(slice_story) + "\n\n事件缺失分层按同一个文件的阳性窗平均缺失率定义。"
+        "该分层只用于测试后诊断，无阳性可评分窗的事件单列。\n\n" +
+        table(event_slices, ["model", "mode", "slice", "events", "strict", "overlap"]) +
+        "\n\n[按折缺失分层与 Precision、Recall](test-missingness-slices.csv)"
+        " · [分缺失级别的井指标](well-missingness-slices.csv)"
         " · [逐井指标](well-metrics.csv) · [消融图](figures/missingness-ablation.png)\n", encoding="utf-8")
     policy_columns = ["model", "strategy", "strict", "events", "overlap", "macro", "zero_wells",
                       "false_per_hour", "occupancy", "normal_alarm_seconds", "delay_p50", "delay_p90",

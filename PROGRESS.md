@@ -13,6 +13,12 @@
 - 复用 10 个测点窗口特征，并缓存另外 17 个测点。首折六个核心配置和冻结阈值评价已完成，使用运行目录 results/v0.2.0/3a141b78a8ca8cc3。
 - Windows 当前环境测试采用独立的项目内临时目录，25 项本地测试通过。
 
+## v0.2.0 核心折外验证
+
+- 四折 24 个核心配置已完成，包括同井组的三个 Robust Z 窗口。300 秒 Robust Z T0 的逐折严格命中为 3/62、22/80、65/269、12/71。
+- Robust Z T1 在各折内层均找到可行候选。外层有两折的正常新误报率超过预冻结的 0.3 次/小时，校准约束的跨井迁移需要单独评价。
+- 数据和分区缓存已完成，使用 Python 本地环境即可继续执行 `energyintel crosswell ablation` 和 `energyintel crosswell report`。
+
 ## Phase 0 已通过
 
 - 当前分支为 `feature/industrial-anomaly-baseline`，沿用已有本地分支。起点提交为 `29706ff`。

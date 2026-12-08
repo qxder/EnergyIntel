@@ -1,5 +1,6 @@
 """Reproducible entry points for the v0.2.0 study."""
 
+import hashlib
 from pathlib import Path
 
 from energyintel.crosswell_alarm import baseline_audit, read_json
@@ -10,6 +11,25 @@ def add_parser(commands):
     research = commands.add_parser("crosswell", help="v0.2.0 retrospective study")
     research.add_argument("stage", choices=("audit", "prepare", "overlap", "core", "ablation", "report"))
     research.add_argument("--fold", type=int, choices=(1, 2, 3, 4))
+
+
+def locate_run(project, results, name, hashes):
+    current = results / name
+    if current.is_dir():
+        return current
+    # The package version was bumped after the frozen runs completed. Reuse
+    # a run only if this one lockfile field explains the entire hash change.
+    lock = (project / "uv.lock").read_bytes()
+    old = lock.replace(b'name = "energyintel"\nversion = "0.2.0"',
+                       b'name = "energyintel"\nversion = "0.1.0"', 1)
+    if old == lock:
+        return current
+    previous = {**hashes, "uv.lock": hashlib.sha256(old).hexdigest()}
+    prior_name = hashlib.sha256(str(previous).encode()).hexdigest()[:16]
+    prior = results / prior_name
+    if (prior / "run.json").exists() and read_json(prior / "run.json")["hashes"] == previous:
+        return prior
+    return current
 
 
 def crosswell_command(args):
@@ -39,13 +59,20 @@ def crosswell_command(args):
     if args.stage == "prepare":
         print(cache)
         return
-    from energyintel.crosswell import run_id, run_nested
+    from energyintel.crosswell import ABLATIONS, CORE, run_id, run_nested
+
+    name, hashes = run_id(cache, plan_file, config)
+    run = locate_run(project, results, name, hashes)
 
     if args.stage == "report":
         from energyintel.crosswell_report import build
 
-        run = results / run_id(cache, plan_file, config)[0]
         build(project, raw, reports, run, cache, plan, audit, rows, cfg)
         return
     folds = [args.fold] if args.fold else [item["id"] for item in plan["folds"]]
+    configs = CORE if args.stage == "core" else ABLATIONS
+    if all((run / f"fold{fold}-{window}-{model}-{mode}/metrics.json").is_file()
+           for fold in folds for window, model, mode in configs):
+        print(run)
+        return
     print(run_nested(cache, plan, plan_file, config, rows, cfg, results, folds, args.stage))
