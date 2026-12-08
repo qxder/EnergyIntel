@@ -50,7 +50,15 @@ def main(argv=None):
     report.add_argument("--sql-dir", type=Path, default=Path("sql"))
     for command in (train, evaluate, compare, report):
         command.add_argument("--results", type=Path, default=Path("results"))
+    from energyintel.crosswell_cli import add_parser
+
+    add_parser(commands)
     args = parser.parse_args(argv)
+    if args.command == "crosswell":
+        from energyintel.crosswell_cli import crosswell_command
+
+        crosswell_command(args)
+        return
     if args.command == "train":
         from energyintel.experiments import train
 
