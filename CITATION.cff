@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Cite EnergyIntel and attribute the Petrobras 3W dataset and paper when using the data."
 title: EnergyIntel
-version: 0.1.0
+version: 0.2.0
 type: software
 authors:
   - name: EnergyIntel contributors

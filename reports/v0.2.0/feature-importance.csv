@@ -1,0 +1,561 @@
+fold,model,feature,method,sample_windows,importance,std
+1,random_forest,T-TPT__mean,fitted impurity importance,,0.06541166159387071,
+1,random_forest,P-TPT__mean,fitted impurity importance,,0.03748951527687228,
+1,random_forest,P-PDG__mean,fitted impurity importance,,0.010948932707226732,
+1,random_forest,P-MON-CKP__mean,fitted impurity importance,,0.023861863022589795,
+1,random_forest,P-ANULAR__mean,fitted impurity importance,,0.030164639510985507,
+1,random_forest,P-JUS-CKGL__mean,fitted impurity importance,,0.022957659711746497,
+1,random_forest,ESTADO-SDV-P__mean,fitted impurity importance,,0.0011858899687132005,
+1,random_forest,T-PDG__mean,fitted impurity importance,,0.014337021585168863,
+1,random_forest,QGL__mean,fitted impurity importance,,0.015706244178063128,
+1,random_forest,ESTADO-W1__mean,fitted impurity importance,,0.027144053739511106,
+1,random_forest,T-TPT__std,fitted impurity importance,,0.005130066843145261,
+1,random_forest,P-TPT__std,fitted impurity importance,,0.01422299223225934,
+1,random_forest,P-PDG__std,fitted impurity importance,,0.0042461076173547834,
+1,random_forest,P-MON-CKP__std,fitted impurity importance,,0.007029288603806263,
+1,random_forest,P-ANULAR__std,fitted impurity importance,,0.0028257074193311447,
+1,random_forest,P-JUS-CKGL__std,fitted impurity importance,,0.004734247873280112,
+1,random_forest,ESTADO-SDV-P__std,fitted impurity importance,,3.112460830993257e-06,
+1,random_forest,T-PDG__std,fitted impurity importance,,0.0016231973120672113,
+1,random_forest,QGL__std,fitted impurity importance,,0.009669208724395438,
+1,random_forest,ESTADO-W1__std,fitted impurity importance,,2.2709274133379092e-18,
+1,random_forest,T-TPT__min,fitted impurity importance,,0.05061110153536604,
+1,random_forest,P-TPT__min,fitted impurity importance,,0.025955160956840542,
+1,random_forest,P-PDG__min,fitted impurity importance,,0.014073378098279651,
+1,random_forest,P-MON-CKP__min,fitted impurity importance,,0.019802503566420628,
+1,random_forest,P-ANULAR__min,fitted impurity importance,,0.027641320211217093,
+1,random_forest,P-JUS-CKGL__min,fitted impurity importance,,0.021257864122696774,
+1,random_forest,ESTADO-SDV-P__min,fitted impurity importance,,0.0010512352930356498,
+1,random_forest,T-PDG__min,fitted impurity importance,,0.016914083363836326,
+1,random_forest,QGL__min,fitted impurity importance,,0.015214884732183806,
+1,random_forest,ESTADO-W1__min,fitted impurity importance,,0.018090761246592427,
+1,random_forest,T-TPT__max,fitted impurity importance,,0.05292707949955844,
+1,random_forest,P-TPT__max,fitted impurity importance,,0.030665275151501418,
+1,random_forest,P-PDG__max,fitted impurity importance,,0.012149834475173983,
+1,random_forest,P-MON-CKP__max,fitted impurity importance,,0.021474933839363875,
+1,random_forest,P-ANULAR__max,fitted impurity importance,,0.029609419597321645,
+1,random_forest,P-JUS-CKGL__max,fitted impurity importance,,0.02204893241978777,
+1,random_forest,ESTADO-SDV-P__max,fitted impurity importance,,0.0010306278926389518,
+1,random_forest,T-PDG__max,fitted impurity importance,,0.016483223084046397,
+1,random_forest,QGL__max,fitted impurity importance,,0.017929143776945457,
+1,random_forest,ESTADO-W1__max,fitted impurity importance,,0.013466745912535806,
+1,random_forest,T-TPT__last,fitted impurity importance,,0.059546886876355974,
+1,random_forest,P-TPT__last,fitted impurity importance,,0.035887794192466724,
+1,random_forest,P-PDG__last,fitted impurity importance,,0.01281572576054973,
+1,random_forest,P-MON-CKP__last,fitted impurity importance,,0.011959446141590273,
+1,random_forest,P-ANULAR__last,fitted impurity importance,,0.026146135663076935,
+1,random_forest,P-JUS-CKGL__last,fitted impurity importance,,0.02007875284494391,
+1,random_forest,ESTADO-SDV-P__last,fitted impurity importance,,0.0005899482659861729,
+1,random_forest,T-PDG__last,fitted impurity importance,,0.009302945255838255,
+1,random_forest,QGL__last,fitted impurity importance,,0.011612536496577626,
+1,random_forest,ESTADO-W1__last,fitted impurity importance,,0.007751346259274211,
+1,random_forest,T-TPT__delta,fitted impurity importance,,0.0018515498370760448,
+1,random_forest,P-TPT__delta,fitted impurity importance,,0.0027635765837470015,
+1,random_forest,P-PDG__delta,fitted impurity importance,,0.000503087218205801,
+1,random_forest,P-MON-CKP__delta,fitted impurity importance,,0.001358234524708351,
+1,random_forest,P-ANULAR__delta,fitted impurity importance,,0.0005084015916954704,
+1,random_forest,P-JUS-CKGL__delta,fitted impurity importance,,0.002242392870730762,
+1,random_forest,ESTADO-SDV-P__delta,fitted impurity importance,,2.4036922508379667e-06,
+1,random_forest,T-PDG__delta,fitted impurity importance,,0.0007412638882612805,
+1,random_forest,QGL__delta,fitted impurity importance,,0.000815692032812869,
+1,random_forest,ESTADO-W1__delta,fitted impurity importance,,4.570498959225384e-07,
+1,random_forest,T-TPT__missing,fitted impurity importance,,0.0021045076423370688,
+1,random_forest,P-TPT__missing,fitted impurity importance,,0.00103546343516626,
+1,random_forest,P-PDG__missing,fitted impurity importance,,0.0014280667887814481,
+1,random_forest,P-MON-CKP__missing,fitted impurity importance,,0.025337120505249736,
+1,random_forest,P-ANULAR__missing,fitted impurity importance,,0.0007229277659744923,
+1,random_forest,P-JUS-CKGL__missing,fitted impurity importance,,0.002336097175616234,
+1,random_forest,ESTADO-SDV-P__missing,fitted impurity importance,,0.02161131352894806,
+1,random_forest,T-PDG__missing,fitted impurity importance,,0.0058979890038613645,
+1,random_forest,QGL__missing,fitted impurity importance,,0.004289336326087715,
+1,random_forest,ESTADO-W1__missing,fitted impurity importance,,0.0016696816253725293,
+1,hist_gradient_boosting,T-TPT__mean,held-out permutation AP decrease,1500.0,-0.02033504549896914,0.0025636530053839146
+1,hist_gradient_boosting,P-TPT__mean,held-out permutation AP decrease,1500.0,0.007884954388493015,0.0010243200022972965
+1,hist_gradient_boosting,P-PDG__mean,held-out permutation AP decrease,1500.0,-0.01093832329391814,0.0011307737302294063
+1,hist_gradient_boosting,P-MON-CKP__mean,held-out permutation AP decrease,1500.0,0.004173379777272335,0.005481480110561265
+1,hist_gradient_boosting,P-ANULAR__mean,held-out permutation AP decrease,1500.0,-0.02920005692313024,0.0007231604321572271
+1,hist_gradient_boosting,P-JUS-CKGL__mean,held-out permutation AP decrease,1500.0,-0.004809922315907156,5.701801250440619e-05
+1,hist_gradient_boosting,ESTADO-SDV-P__mean,held-out permutation AP decrease,1500.0,0.0006605797043056083,4.713242036213927e-05
+1,hist_gradient_boosting,T-PDG__mean,held-out permutation AP decrease,1500.0,0.0004450833342228566,0.0005215411461343689
+1,hist_gradient_boosting,QGL__mean,held-out permutation AP decrease,1500.0,0.03126172539602787,0.0018338624193139086
+1,hist_gradient_boosting,ESTADO-W1__mean,held-out permutation AP decrease,1500.0,0.06308963113059862,0.0003651023527986852
+1,hist_gradient_boosting,T-TPT__std,held-out permutation AP decrease,1500.0,0.003007120399190988,0.0007322073239999227
+1,hist_gradient_boosting,P-TPT__std,held-out permutation AP decrease,1500.0,0.02259936120341738,0.0008673375537195938
+1,hist_gradient_boosting,P-PDG__std,held-out permutation AP decrease,1500.0,-0.00045349930883767375,0.0002185010013852906
+1,hist_gradient_boosting,P-MON-CKP__std,held-out permutation AP decrease,1500.0,0.04060184935436653,0.003067577651060388
+1,hist_gradient_boosting,P-ANULAR__std,held-out permutation AP decrease,1500.0,0.02644005213884737,0.001040488807341866
+1,hist_gradient_boosting,P-JUS-CKGL__std,held-out permutation AP decrease,1500.0,-0.0061933431286506635,0.0013346377552883038
+1,hist_gradient_boosting,ESTADO-SDV-P__std,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-PDG__std,held-out permutation AP decrease,1500.0,-0.0014456231649640217,0.00023451648553177162
+1,hist_gradient_boosting,QGL__std,held-out permutation AP decrease,1500.0,0.0005110107868418479,0.00010702313754673565
+1,hist_gradient_boosting,ESTADO-W1__std,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-TPT__min,held-out permutation AP decrease,1500.0,0.04617335280840454,0.00109428487167898
+1,hist_gradient_boosting,P-TPT__min,held-out permutation AP decrease,1500.0,-0.002033767913267842,0.0003443706823409165
+1,hist_gradient_boosting,P-PDG__min,held-out permutation AP decrease,1500.0,0.00033374360639917833,0.0006248415155707121
+1,hist_gradient_boosting,P-MON-CKP__min,held-out permutation AP decrease,1500.0,0.0027628286481535813,7.43842984751164e-05
+1,hist_gradient_boosting,P-ANULAR__min,held-out permutation AP decrease,1500.0,-0.034601707489501116,0.00014284827283370105
+1,hist_gradient_boosting,P-JUS-CKGL__min,held-out permutation AP decrease,1500.0,-0.03619741043894248,0.0013817275405545448
+1,hist_gradient_boosting,ESTADO-SDV-P__min,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-PDG__min,held-out permutation AP decrease,1500.0,-0.0027334172172427673,0.0029081252064305507
+1,hist_gradient_boosting,QGL__min,held-out permutation AP decrease,1500.0,0.011558639367934054,0.0002720844989040905
+1,hist_gradient_boosting,ESTADO-W1__min,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-TPT__max,held-out permutation AP decrease,1500.0,0.050025650055915166,0.002000003978763515
+1,hist_gradient_boosting,P-TPT__max,held-out permutation AP decrease,1500.0,0.007056384759007883,0.0016212343324371048
+1,hist_gradient_boosting,P-PDG__max,held-out permutation AP decrease,1500.0,-0.006885107026872922,0.0029838318762091254
+1,hist_gradient_boosting,P-MON-CKP__max,held-out permutation AP decrease,1500.0,0.0032960057089005956,0.006504676072671467
+1,hist_gradient_boosting,P-ANULAR__max,held-out permutation AP decrease,1500.0,0.011168846289774492,0.00027627786437289803
+1,hist_gradient_boosting,P-JUS-CKGL__max,held-out permutation AP decrease,1500.0,-0.020136154794269445,0.005641116625580034
+1,hist_gradient_boosting,ESTADO-SDV-P__max,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-PDG__max,held-out permutation AP decrease,1500.0,-0.00032238891862035324,0.0002313222641014412
+1,hist_gradient_boosting,QGL__max,held-out permutation AP decrease,1500.0,0.004411388095998253,0.0042910403795846375
+1,hist_gradient_boosting,ESTADO-W1__max,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-TPT__last,held-out permutation AP decrease,1500.0,0.014894125583603424,0.0006184038726234631
+1,hist_gradient_boosting,P-TPT__last,held-out permutation AP decrease,1500.0,-0.0009702100829689364,0.0008218459091474117
+1,hist_gradient_boosting,P-PDG__last,held-out permutation AP decrease,1500.0,4.831430834581485e-05,0.0010103561313132559
+1,hist_gradient_boosting,P-MON-CKP__last,held-out permutation AP decrease,1500.0,0.00041665043767272203,0.0001429810912750018
+1,hist_gradient_boosting,P-ANULAR__last,held-out permutation AP decrease,1500.0,-0.004264078530217125,0.0008011545555956234
+1,hist_gradient_boosting,P-JUS-CKGL__last,held-out permutation AP decrease,1500.0,-0.023552286432077102,0.002831672462473206
+1,hist_gradient_boosting,ESTADO-SDV-P__last,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-PDG__last,held-out permutation AP decrease,1500.0,-0.0011798656605205848,0.0005998827316885391
+1,hist_gradient_boosting,QGL__last,held-out permutation AP decrease,1500.0,0.010726690213997941,0.000193122210843083
+1,hist_gradient_boosting,ESTADO-W1__last,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-TPT__delta,held-out permutation AP decrease,1500.0,0.010740586224251697,8.286904140927809e-05
+1,hist_gradient_boosting,P-TPT__delta,held-out permutation AP decrease,1500.0,0.0004943506052642321,0.00027220312649975376
+1,hist_gradient_boosting,P-PDG__delta,held-out permutation AP decrease,1500.0,0.00012917072288123888,0.0001719992265545589
+1,hist_gradient_boosting,P-MON-CKP__delta,held-out permutation AP decrease,1500.0,3.1781648380801997e-06,0.00017835494651424755
+1,hist_gradient_boosting,P-ANULAR__delta,held-out permutation AP decrease,1500.0,0.00046554129884857076,0.00017738166146802348
+1,hist_gradient_boosting,P-JUS-CKGL__delta,held-out permutation AP decrease,1500.0,-0.0001715700711747148,0.00011694308484280769
+1,hist_gradient_boosting,ESTADO-SDV-P__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-PDG__delta,held-out permutation AP decrease,1500.0,0.0026202123053123694,0.00014799606779899999
+1,hist_gradient_boosting,QGL__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,ESTADO-W1__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,T-TPT__missing,held-out permutation AP decrease,1500.0,0.0010537530934791872,0.00214148376404269
+1,hist_gradient_boosting,P-TPT__missing,held-out permutation AP decrease,1500.0,0.0,0.0
+1,hist_gradient_boosting,P-PDG__missing,held-out permutation AP decrease,1500.0,0.0027064014000818815,2.4110687382172813e-05
+1,hist_gradient_boosting,P-MON-CKP__missing,held-out permutation AP decrease,1500.0,-0.0002263610533834448,8.545575712642917e-06
+1,hist_gradient_boosting,P-ANULAR__missing,held-out permutation AP decrease,1500.0,0.0002511172592108979,0.0
+1,hist_gradient_boosting,P-JUS-CKGL__missing,held-out permutation AP decrease,1500.0,0.006540761618678892,7.468179441305622e-06
+1,hist_gradient_boosting,ESTADO-SDV-P__missing,held-out permutation AP decrease,1500.0,0.003363990269750927,0.00045477512483893534
+1,hist_gradient_boosting,T-PDG__missing,held-out permutation AP decrease,1500.0,-0.032370031918193265,0.0017423168690554047
+1,hist_gradient_boosting,QGL__missing,held-out permutation AP decrease,1500.0,-0.008595795820459134,0.00023108518323891603
+1,hist_gradient_boosting,ESTADO-W1__missing,held-out permutation AP decrease,1500.0,0.0017931170693091247,0.0
+2,random_forest,T-TPT__mean,fitted impurity importance,,0.07046660003728748,
+2,random_forest,P-TPT__mean,fitted impurity importance,,0.033821465626098564,
+2,random_forest,P-ANULAR__mean,fitted impurity importance,,0.02996974705808922,
+2,random_forest,P-MON-CKP__mean,fitted impurity importance,,0.026208374934377877,
+2,random_forest,ESTADO-SDV-P__mean,fitted impurity importance,,0.0026207283114197824,
+2,random_forest,P-JUS-CKGL__mean,fitted impurity importance,,0.021711881254065292,
+2,random_forest,P-PDG__mean,fitted impurity importance,,0.011271805331467804,
+2,random_forest,ESTADO-SDV-GL__mean,fitted impurity importance,,0.0033373780769147825,
+2,random_forest,QGL__mean,fitted impurity importance,,0.015450012809279637,
+2,random_forest,T-PDG__mean,fitted impurity importance,,0.018131686726636974,
+2,random_forest,T-TPT__std,fitted impurity importance,,0.005124333776963227,
+2,random_forest,P-TPT__std,fitted impurity importance,,0.03721286760822494,
+2,random_forest,P-ANULAR__std,fitted impurity importance,,0.005899456607480693,
+2,random_forest,P-MON-CKP__std,fitted impurity importance,,0.012947268021618184,
+2,random_forest,ESTADO-SDV-P__std,fitted impurity importance,,6.645753919992054e-07,
+2,random_forest,P-JUS-CKGL__std,fitted impurity importance,,0.007374472328013005,
+2,random_forest,P-PDG__std,fitted impurity importance,,0.0015375082068855666,
+2,random_forest,ESTADO-SDV-GL__std,fitted impurity importance,,3.9060394108575665e-07,
+2,random_forest,QGL__std,fitted impurity importance,,0.006132938029407405,
+2,random_forest,T-PDG__std,fitted impurity importance,,0.002814949407960705,
+2,random_forest,T-TPT__min,fitted impurity importance,,0.06110337476504978,
+2,random_forest,P-TPT__min,fitted impurity importance,,0.028641085861909613,
+2,random_forest,P-ANULAR__min,fitted impurity importance,,0.01985256014521093,
+2,random_forest,P-MON-CKP__min,fitted impurity importance,,0.025992995236055975,
+2,random_forest,ESTADO-SDV-P__min,fitted impurity importance,,0.002267935101096017,
+2,random_forest,P-JUS-CKGL__min,fitted impurity importance,,0.019963591666579336,
+2,random_forest,P-PDG__min,fitted impurity importance,,0.011918438796309081,
+2,random_forest,ESTADO-SDV-GL__min,fitted impurity importance,,0.0013782794878325066,
+2,random_forest,QGL__min,fitted impurity importance,,0.01223524517757713,
+2,random_forest,T-PDG__min,fitted impurity importance,,0.01829470216904255,
+2,random_forest,T-TPT__max,fitted impurity importance,,0.07231726315707117,
+2,random_forest,P-TPT__max,fitted impurity importance,,0.034366692820357626,
+2,random_forest,P-ANULAR__max,fitted impurity importance,,0.023408654827345533,
+2,random_forest,P-MON-CKP__max,fitted impurity importance,,0.019309940145481052,
+2,random_forest,ESTADO-SDV-P__max,fitted impurity importance,,0.0034259697661779827,
+2,random_forest,P-JUS-CKGL__max,fitted impurity importance,,0.023043690398642774,
+2,random_forest,P-PDG__max,fitted impurity importance,,0.009478895409380406,
+2,random_forest,ESTADO-SDV-GL__max,fitted impurity importance,,0.0005540557975847164,
+2,random_forest,QGL__max,fitted impurity importance,,0.01454321065183472,
+2,random_forest,T-PDG__max,fitted impurity importance,,0.015243486286774048,
+2,random_forest,T-TPT__last,fitted impurity importance,,0.06417720060471944,
+2,random_forest,P-TPT__last,fitted impurity importance,,0.03862304845618305,
+2,random_forest,P-ANULAR__last,fitted impurity importance,,0.02671120890702124,
+2,random_forest,P-MON-CKP__last,fitted impurity importance,,0.015151513831842468,
+2,random_forest,ESTADO-SDV-P__last,fitted impurity importance,,0.001565075420012544,
+2,random_forest,P-JUS-CKGL__last,fitted impurity importance,,0.020985799439299273,
+2,random_forest,P-PDG__last,fitted impurity importance,,0.012614005692362451,
+2,random_forest,ESTADO-SDV-GL__last,fitted impurity importance,,0.0020552794624909615,
+2,random_forest,QGL__last,fitted impurity importance,,0.010257667387374467,
+2,random_forest,T-PDG__last,fitted impurity importance,,0.013372336570348909,
+2,random_forest,T-TPT__delta,fitted impurity importance,,0.0007703484674669648,
+2,random_forest,P-TPT__delta,fitted impurity importance,,0.0016954969440117844,
+2,random_forest,P-ANULAR__delta,fitted impurity importance,,0.00038693398883216936,
+2,random_forest,P-MON-CKP__delta,fitted impurity importance,,0.000789622531549588,
+2,random_forest,ESTADO-SDV-P__delta,fitted impurity importance,,1.9748693909158746e-08,
+2,random_forest,P-JUS-CKGL__delta,fitted impurity importance,,0.002432347122296689,
+2,random_forest,P-PDG__delta,fitted impurity importance,,0.00025691622435183506,
+2,random_forest,ESTADO-SDV-GL__delta,fitted impurity importance,,0.0,
+2,random_forest,QGL__delta,fitted impurity importance,,0.00029573664409631844,
+2,random_forest,T-PDG__delta,fitted impurity importance,,0.0006273340011153505,
+2,random_forest,T-TPT__missing,fitted impurity importance,,0.010797551079770654,
+2,random_forest,P-TPT__missing,fitted impurity importance,,0.009959960073258988,
+2,random_forest,P-ANULAR__missing,fitted impurity importance,,0.003494940563217686,
+2,random_forest,P-MON-CKP__missing,fitted impurity importance,,0.006469963763614672,
+2,random_forest,ESTADO-SDV-P__missing,fitted impurity importance,,0.011735708500915144,
+2,random_forest,P-JUS-CKGL__missing,fitted impurity importance,,0.0023011088784939205,
+2,random_forest,P-PDG__missing,fitted impurity importance,,0.0013273417170643897,
+2,random_forest,ESTADO-SDV-GL__missing,fitted impurity importance,,0.004331571723776795,
+2,random_forest,QGL__missing,fitted impurity importance,,0.004069311677718307,
+2,random_forest,T-PDG__missing,fitted impurity importance,,0.003370053579262697,
+2,hist_gradient_boosting,T-TPT__mean,held-out permutation AP decrease,1500.0,0.004503360714837146,0.0005048470241738601
+2,hist_gradient_boosting,P-TPT__mean,held-out permutation AP decrease,1500.0,-0.08281935553341896,0.0026204249457468243
+2,hist_gradient_boosting,P-ANULAR__mean,held-out permutation AP decrease,1500.0,-0.01292854501416213,0.0019104168794756293
+2,hist_gradient_boosting,P-MON-CKP__mean,held-out permutation AP decrease,1500.0,0.018944600201487583,0.0005759955785520354
+2,hist_gradient_boosting,ESTADO-SDV-P__mean,held-out permutation AP decrease,1500.0,-0.00011332027817129164,4.955698246239537e-05
+2,hist_gradient_boosting,P-JUS-CKGL__mean,held-out permutation AP decrease,1500.0,-0.05191345493411792,7.332693374284549e-05
+2,hist_gradient_boosting,P-PDG__mean,held-out permutation AP decrease,1500.0,0.001590085896538973,0.002723876135533043
+2,hist_gradient_boosting,ESTADO-SDV-GL__mean,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,QGL__mean,held-out permutation AP decrease,1500.0,0.008373569774632827,0.0009064370985177317
+2,hist_gradient_boosting,T-PDG__mean,held-out permutation AP decrease,1500.0,0.0047726411865669505,2.3367795235040845e-05
+2,hist_gradient_boosting,T-TPT__std,held-out permutation AP decrease,1500.0,2.327566769355638e-05,0.00042349701141530804
+2,hist_gradient_boosting,P-TPT__std,held-out permutation AP decrease,1500.0,0.03018429208268164,0.008310229857280083
+2,hist_gradient_boosting,P-ANULAR__std,held-out permutation AP decrease,1500.0,0.0011619618472776816,0.0001918929228149624
+2,hist_gradient_boosting,P-MON-CKP__std,held-out permutation AP decrease,1500.0,-0.0008096375008276313,0.0010788864857288472
+2,hist_gradient_boosting,ESTADO-SDV-P__std,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,P-JUS-CKGL__std,held-out permutation AP decrease,1500.0,-0.005899564414682035,0.0009045688670337726
+2,hist_gradient_boosting,P-PDG__std,held-out permutation AP decrease,1500.0,0.0004280036141954824,1.4038844197372669e-05
+2,hist_gradient_boosting,ESTADO-SDV-GL__std,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,QGL__std,held-out permutation AP decrease,1500.0,-0.005532810873537575,0.003070442359380532
+2,hist_gradient_boosting,T-PDG__std,held-out permutation AP decrease,1500.0,6.535744704544433e-05,0.00011946183556649226
+2,hist_gradient_boosting,T-TPT__min,held-out permutation AP decrease,1500.0,0.012376331425396847,0.0007132534907816623
+2,hist_gradient_boosting,P-TPT__min,held-out permutation AP decrease,1500.0,0.0073777380004850235,0.0008138639464202457
+2,hist_gradient_boosting,P-ANULAR__min,held-out permutation AP decrease,1500.0,0.005636538876762909,0.0010388333507051484
+2,hist_gradient_boosting,P-MON-CKP__min,held-out permutation AP decrease,1500.0,-0.00195245551595713,0.0018971939233014545
+2,hist_gradient_boosting,ESTADO-SDV-P__min,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,P-JUS-CKGL__min,held-out permutation AP decrease,1500.0,-0.01787470661026469,0.0005466743795181639
+2,hist_gradient_boosting,P-PDG__min,held-out permutation AP decrease,1500.0,-0.00430743070667422,0.001960131915523855
+2,hist_gradient_boosting,ESTADO-SDV-GL__min,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,QGL__min,held-out permutation AP decrease,1500.0,0.002830587516958638,0.0013255040525593786
+2,hist_gradient_boosting,T-PDG__min,held-out permutation AP decrease,1500.0,-0.005786329289216352,0.00027867685767263284
+2,hist_gradient_boosting,T-TPT__max,held-out permutation AP decrease,1500.0,-0.002022470849959601,0.001850183764325719
+2,hist_gradient_boosting,P-TPT__max,held-out permutation AP decrease,1500.0,-0.13436095673317905,0.006630133467676935
+2,hist_gradient_boosting,P-ANULAR__max,held-out permutation AP decrease,1500.0,-0.003058634567507712,0.0012038100492908765
+2,hist_gradient_boosting,P-MON-CKP__max,held-out permutation AP decrease,1500.0,0.003631843321556083,3.462922129604529e-05
+2,hist_gradient_boosting,ESTADO-SDV-P__max,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,P-JUS-CKGL__max,held-out permutation AP decrease,1500.0,-0.056877002468729176,0.0002771285658611511
+2,hist_gradient_boosting,P-PDG__max,held-out permutation AP decrease,1500.0,-0.0007648382839777756,0.002652999784803489
+2,hist_gradient_boosting,ESTADO-SDV-GL__max,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,QGL__max,held-out permutation AP decrease,1500.0,0.005699800937568389,0.0007599239025094517
+2,hist_gradient_boosting,T-PDG__max,held-out permutation AP decrease,1500.0,0.001267590672158092,8.944700235891112e-05
+2,hist_gradient_boosting,T-TPT__last,held-out permutation AP decrease,1500.0,-0.006793889894540772,0.0022353057940396326
+2,hist_gradient_boosting,P-TPT__last,held-out permutation AP decrease,1500.0,0.004165828428257967,0.0016482825644472676
+2,hist_gradient_boosting,P-ANULAR__last,held-out permutation AP decrease,1500.0,-0.0005373547100978038,0.0001422239285139848
+2,hist_gradient_boosting,P-MON-CKP__last,held-out permutation AP decrease,1500.0,0.0006971421936514122,0.000582214657324498
+2,hist_gradient_boosting,ESTADO-SDV-P__last,held-out permutation AP decrease,1500.0,-0.000587774262594154,1.927738072926566e-05
+2,hist_gradient_boosting,P-JUS-CKGL__last,held-out permutation AP decrease,1500.0,-0.003241334477457336,0.0007715383476072368
+2,hist_gradient_boosting,P-PDG__last,held-out permutation AP decrease,1500.0,0.00729104822091442,9.162580667398945e-05
+2,hist_gradient_boosting,ESTADO-SDV-GL__last,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,QGL__last,held-out permutation AP decrease,1500.0,0.005451675584432547,2.3826123041359448e-05
+2,hist_gradient_boosting,T-PDG__last,held-out permutation AP decrease,1500.0,-0.00915055507074547,0.0009553604785260683
+2,hist_gradient_boosting,T-TPT__delta,held-out permutation AP decrease,1500.0,-0.00036524280845279256,6.511626878896726e-05
+2,hist_gradient_boosting,P-TPT__delta,held-out permutation AP decrease,1500.0,-0.0001077012966542723,8.790341610498409e-06
+2,hist_gradient_boosting,P-ANULAR__delta,held-out permutation AP decrease,1500.0,0.0008857646554784049,5.1412366304348645e-05
+2,hist_gradient_boosting,P-MON-CKP__delta,held-out permutation AP decrease,1500.0,-0.0002641678803477765,0.00025898202527729897
+2,hist_gradient_boosting,ESTADO-SDV-P__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,P-JUS-CKGL__delta,held-out permutation AP decrease,1500.0,0.0009877243031999328,0.000943834144179867
+2,hist_gradient_boosting,P-PDG__delta,held-out permutation AP decrease,1500.0,-0.00025802470005226175,1.965346028659498e-05
+2,hist_gradient_boosting,ESTADO-SDV-GL__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,QGL__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,T-PDG__delta,held-out permutation AP decrease,1500.0,0.0022063295660162408,1.1358155106389045e-05
+2,hist_gradient_boosting,T-TPT__missing,held-out permutation AP decrease,1500.0,0.01677396039261675,0.004035804783895147
+2,hist_gradient_boosting,P-TPT__missing,held-out permutation AP decrease,1500.0,-0.0029195604818594845,1.4215973455744546e-05
+2,hist_gradient_boosting,P-ANULAR__missing,held-out permutation AP decrease,1500.0,0.0010789892007068702,0.00012413356369106454
+2,hist_gradient_boosting,P-MON-CKP__missing,held-out permutation AP decrease,1500.0,-0.008951987837775899,0.000670673081276274
+2,hist_gradient_boosting,ESTADO-SDV-P__missing,held-out permutation AP decrease,1500.0,0.08388059970691619,0.0014059745024967985
+2,hist_gradient_boosting,P-JUS-CKGL__missing,held-out permutation AP decrease,1500.0,0.0,0.0
+2,hist_gradient_boosting,P-PDG__missing,held-out permutation AP decrease,1500.0,0.0013367788367348865,0.00011141521468260862
+2,hist_gradient_boosting,ESTADO-SDV-GL__missing,held-out permutation AP decrease,1500.0,-0.0005463558049886852,9.559758521376915e-05
+2,hist_gradient_boosting,QGL__missing,held-out permutation AP decrease,1500.0,-0.0014730056803584635,0.0015943167177051576
+2,hist_gradient_boosting,T-PDG__missing,held-out permutation AP decrease,1500.0,-0.009811056444532062,0.0011880146710289141
+3,random_forest,P-MON-CKP__mean,fitted impurity importance,,0.037421908792932924,
+3,random_forest,P-JUS-CKGL__mean,fitted impurity importance,,0.03914599939872037,
+3,random_forest,ESTADO-SDV-P__mean,fitted impurity importance,,0.0008291819276968251,
+3,random_forest,T-TPT__mean,fitted impurity importance,,0.06692064980055187,
+3,random_forest,P-TPT__mean,fitted impurity importance,,0.02391469815060937,
+3,random_forest,P-ANULAR__mean,fitted impurity importance,,0.03398074523282046,
+3,random_forest,ESTADO-XO__mean,fitted impurity importance,,0.00010737951143519822,
+3,random_forest,ESTADO-W2__mean,fitted impurity importance,,0.008264890234189439,
+3,random_forest,ESTADO-PXO__mean,fitted impurity importance,,3.2020198461663e-05,
+3,random_forest,ESTADO-W1__mean,fitted impurity importance,,0.02653411956703147,
+3,random_forest,P-MON-CKP__std,fitted impurity importance,,0.018976399712365803,
+3,random_forest,P-JUS-CKGL__std,fitted impurity importance,,0.006899776938864447,
+3,random_forest,ESTADO-SDV-P__std,fitted impurity importance,,2.9217373779831073e-19,
+3,random_forest,T-TPT__std,fitted impurity importance,,0.005485534455309242,
+3,random_forest,P-TPT__std,fitted impurity importance,,0.03722717718079481,
+3,random_forest,P-ANULAR__std,fitted impurity importance,,0.008234542113289719,
+3,random_forest,ESTADO-XO__std,fitted impurity importance,,0.0,
+3,random_forest,ESTADO-W2__std,fitted impurity importance,,0.0,
+3,random_forest,ESTADO-PXO__std,fitted impurity importance,,0.0,
+3,random_forest,ESTADO-W1__std,fitted impurity importance,,3.665580213935421e-06,
+3,random_forest,P-MON-CKP__min,fitted impurity importance,,0.03489563454212555,
+3,random_forest,P-JUS-CKGL__min,fitted impurity importance,,0.025487365729181706,
+3,random_forest,ESTADO-SDV-P__min,fitted impurity importance,,0.0016149015071401376,
+3,random_forest,T-TPT__min,fitted impurity importance,,0.08223218310399995,
+3,random_forest,P-TPT__min,fitted impurity importance,,0.017212211058579098,
+3,random_forest,P-ANULAR__min,fitted impurity importance,,0.024363213744304415,
+3,random_forest,ESTADO-XO__min,fitted impurity importance,,0.00014869466749365022,
+3,random_forest,ESTADO-W2__min,fitted impurity importance,,0.0069273467444271085,
+3,random_forest,ESTADO-PXO__min,fitted impurity importance,,0.00015176277007059432,
+3,random_forest,ESTADO-W1__min,fitted impurity importance,,0.016517351004614805,
+3,random_forest,P-MON-CKP__max,fitted impurity importance,,0.032031124676843846,
+3,random_forest,P-JUS-CKGL__max,fitted impurity importance,,0.030412746249449816,
+3,random_forest,ESTADO-SDV-P__max,fitted impurity importance,,0.0029486043020541777,
+3,random_forest,T-TPT__max,fitted impurity importance,,0.05314254968840689,
+3,random_forest,P-TPT__max,fitted impurity importance,,0.023695704864611755,
+3,random_forest,P-ANULAR__max,fitted impurity importance,,0.02794624089903621,
+3,random_forest,ESTADO-XO__max,fitted impurity importance,,0.0001133508759875277,
+3,random_forest,ESTADO-W2__max,fitted impurity importance,,0.006109939709857994,
+3,random_forest,ESTADO-PXO__max,fitted impurity importance,,1.3926626041049686e-05,
+3,random_forest,ESTADO-W1__max,fitted impurity importance,,0.019637494339116084,
+3,random_forest,P-MON-CKP__last,fitted impurity importance,,0.020982495842461066,
+3,random_forest,P-JUS-CKGL__last,fitted impurity importance,,0.033800022341545985,
+3,random_forest,ESTADO-SDV-P__last,fitted impurity importance,,0.0020048273063420106,
+3,random_forest,T-TPT__last,fitted impurity importance,,0.07413743471301627,
+3,random_forest,P-TPT__last,fitted impurity importance,,0.022556457670744566,
+3,random_forest,P-ANULAR__last,fitted impurity importance,,0.03076658676811977,
+3,random_forest,ESTADO-XO__last,fitted impurity importance,,0.00011733075922538199,
+3,random_forest,ESTADO-W2__last,fitted impurity importance,,0.004393026982459585,
+3,random_forest,ESTADO-PXO__last,fitted impurity importance,,5.180500863285914e-05,
+3,random_forest,ESTADO-W1__last,fitted impurity importance,,0.020856692451670086,
+3,random_forest,P-MON-CKP__delta,fitted impurity importance,,0.002760798438601844,
+3,random_forest,P-JUS-CKGL__delta,fitted impurity importance,,0.005610410421173725,
+3,random_forest,ESTADO-SDV-P__delta,fitted impurity importance,,0.0,
+3,random_forest,T-TPT__delta,fitted impurity importance,,0.001873455355777417,
+3,random_forest,P-TPT__delta,fitted impurity importance,,0.003992742558658444,
+3,random_forest,P-ANULAR__delta,fitted impurity importance,,0.0009510561238396036,
+3,random_forest,ESTADO-XO__delta,fitted impurity importance,,0.0,
+3,random_forest,ESTADO-W2__delta,fitted impurity importance,,0.0,
+3,random_forest,ESTADO-PXO__delta,fitted impurity importance,,0.0,
+3,random_forest,ESTADO-W1__delta,fitted impurity importance,,0.0,
+3,random_forest,P-MON-CKP__missing,fitted impurity importance,,0.018406093523059084,
+3,random_forest,P-JUS-CKGL__missing,fitted impurity importance,,0.0005752893542733168,
+3,random_forest,ESTADO-SDV-P__missing,fitted impurity importance,,0.012887033357243262,
+3,random_forest,T-TPT__missing,fitted impurity importance,,0.0037108340037038494,
+3,random_forest,P-TPT__missing,fitted impurity importance,,0.00519827930513051,
+3,random_forest,P-ANULAR__missing,fitted impurity importance,,0.0025889476499948204,
+3,random_forest,ESTADO-XO__missing,fitted impurity importance,,0.0036652806156932394,
+3,random_forest,ESTADO-W2__missing,fitted impurity importance,,0.0029775846615929745,
+3,random_forest,ESTADO-PXO__missing,fitted impurity importance,,0.0030329932000406484,
+3,random_forest,ESTADO-W1__missing,fitted impurity importance,,0.0025214856883698324,
+3,hist_gradient_boosting,P-MON-CKP__mean,held-out permutation AP decrease,1500.0,-0.003650535653491438,0.0022472598490855256
+3,hist_gradient_boosting,P-JUS-CKGL__mean,held-out permutation AP decrease,1500.0,-0.0041283246475321,9.041612092786089e-05
+3,hist_gradient_boosting,ESTADO-SDV-P__mean,held-out permutation AP decrease,1500.0,-0.00010935953540069931,0.00041470168556945186
+3,hist_gradient_boosting,T-TPT__mean,held-out permutation AP decrease,1500.0,0.012393863244798187,0.009739253628150646
+3,hist_gradient_boosting,P-TPT__mean,held-out permutation AP decrease,1500.0,-0.02380561056533259,0.002401401588544738
+3,hist_gradient_boosting,P-ANULAR__mean,held-out permutation AP decrease,1500.0,-0.0023173869820091175,0.00038568307753727993
+3,hist_gradient_boosting,ESTADO-XO__mean,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W2__mean,held-out permutation AP decrease,1500.0,0.00617446711932973,0.004292999497326255
+3,hist_gradient_boosting,ESTADO-PXO__mean,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W1__mean,held-out permutation AP decrease,1500.0,0.0442242520247591,0.0016785241281143115
+3,hist_gradient_boosting,P-MON-CKP__std,held-out permutation AP decrease,1500.0,0.007702364606085421,8.906008912445973e-05
+3,hist_gradient_boosting,P-JUS-CKGL__std,held-out permutation AP decrease,1500.0,-0.000462574972565688,0.0021180317548493144
+3,hist_gradient_boosting,ESTADO-SDV-P__std,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,T-TPT__std,held-out permutation AP decrease,1500.0,0.004986153206746058,0.0018365531504456745
+3,hist_gradient_boosting,P-TPT__std,held-out permutation AP decrease,1500.0,0.013298811866559734,0.0017980194704027563
+3,hist_gradient_boosting,P-ANULAR__std,held-out permutation AP decrease,1500.0,-0.0021497043558854623,0.0003136918506200237
+3,hist_gradient_boosting,ESTADO-XO__std,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W2__std,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-PXO__std,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W1__std,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,P-MON-CKP__min,held-out permutation AP decrease,1500.0,-0.0067361510380270495,0.0007237890035176608
+3,hist_gradient_boosting,P-JUS-CKGL__min,held-out permutation AP decrease,1500.0,0.00871690891604665,0.00569634630109267
+3,hist_gradient_boosting,ESTADO-SDV-P__min,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,T-TPT__min,held-out permutation AP decrease,1500.0,0.1417560825629215,0.015748848475795052
+3,hist_gradient_boosting,P-TPT__min,held-out permutation AP decrease,1500.0,0.0014374586376092457,0.0017662139272476285
+3,hist_gradient_boosting,P-ANULAR__min,held-out permutation AP decrease,1500.0,-0.002485894375147013,0.0008690124392157772
+3,hist_gradient_boosting,ESTADO-XO__min,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W2__min,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-PXO__min,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W1__min,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,P-MON-CKP__max,held-out permutation AP decrease,1500.0,0.0038172144066409563,0.0028010253630472715
+3,hist_gradient_boosting,P-JUS-CKGL__max,held-out permutation AP decrease,1500.0,-0.002452674374771535,0.0028610490620027407
+3,hist_gradient_boosting,ESTADO-SDV-P__max,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,T-TPT__max,held-out permutation AP decrease,1500.0,0.0035580401863664624,0.005522447290862098
+3,hist_gradient_boosting,P-TPT__max,held-out permutation AP decrease,1500.0,-0.0013371820286502412,0.0007490584063237216
+3,hist_gradient_boosting,P-ANULAR__max,held-out permutation AP decrease,1500.0,0.00017791832341029767,0.00012685153226454915
+3,hist_gradient_boosting,ESTADO-XO__max,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W2__max,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-PXO__max,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W1__max,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,P-MON-CKP__last,held-out permutation AP decrease,1500.0,0.00023283716082161954,0.0010449865225576338
+3,hist_gradient_boosting,P-JUS-CKGL__last,held-out permutation AP decrease,1500.0,0.011235196724302843,0.001682755017061388
+3,hist_gradient_boosting,ESTADO-SDV-P__last,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,T-TPT__last,held-out permutation AP decrease,1500.0,0.025788429873268792,0.009456373272446084
+3,hist_gradient_boosting,P-TPT__last,held-out permutation AP decrease,1500.0,-0.00420519931458746,0.00022764535548253084
+3,hist_gradient_boosting,P-ANULAR__last,held-out permutation AP decrease,1500.0,-0.007018885468379865,0.00019956638750323608
+3,hist_gradient_boosting,ESTADO-XO__last,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W2__last,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-PXO__last,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W1__last,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,P-MON-CKP__delta,held-out permutation AP decrease,1500.0,0.000380660750656292,0.00010659507178784056
+3,hist_gradient_boosting,P-JUS-CKGL__delta,held-out permutation AP decrease,1500.0,0.0048968453435886405,0.0018794983192577663
+3,hist_gradient_boosting,ESTADO-SDV-P__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,T-TPT__delta,held-out permutation AP decrease,1500.0,0.0018386392856974965,0.00123552139742511
+3,hist_gradient_boosting,P-TPT__delta,held-out permutation AP decrease,1500.0,0.0037121778452224863,0.0005844023393604125
+3,hist_gradient_boosting,P-ANULAR__delta,held-out permutation AP decrease,1500.0,-0.00013765405445353984,0.00011936476555618469
+3,hist_gradient_boosting,ESTADO-XO__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W2__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-PXO__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W1__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,P-MON-CKP__missing,held-out permutation AP decrease,1500.0,0.009141398051277116,0.004893683024091211
+3,hist_gradient_boosting,P-JUS-CKGL__missing,held-out permutation AP decrease,1500.0,0.005503450748398253,0.0008735868546391745
+3,hist_gradient_boosting,ESTADO-SDV-P__missing,held-out permutation AP decrease,1500.0,0.014059352512965861,0.0035356428821623487
+3,hist_gradient_boosting,T-TPT__missing,held-out permutation AP decrease,1500.0,0.004002840179115952,0.00045756421708970096
+3,hist_gradient_boosting,P-TPT__missing,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,P-ANULAR__missing,held-out permutation AP decrease,1500.0,0.0022975083884877456,0.0017240272936910328
+3,hist_gradient_boosting,ESTADO-XO__missing,held-out permutation AP decrease,1500.0,-0.001290522119103965,0.00014371724264650165
+3,hist_gradient_boosting,ESTADO-W2__missing,held-out permutation AP decrease,1500.0,-0.0018712653028732373,0.0008431377604968815
+3,hist_gradient_boosting,ESTADO-PXO__missing,held-out permutation AP decrease,1500.0,0.0,0.0
+3,hist_gradient_boosting,ESTADO-W1__missing,held-out permutation AP decrease,1500.0,0.0,0.0
+4,random_forest,T-TPT__mean,fitted impurity importance,,0.056239419550991855,
+4,random_forest,P-TPT__mean,fitted impurity importance,,0.03559921622663799,
+4,random_forest,P-ANULAR__mean,fitted impurity importance,,0.045313191596033524,
+4,random_forest,P-PDG__mean,fitted impurity importance,,0.011982722748716245,
+4,random_forest,P-MON-CKP__mean,fitted impurity importance,,0.02275891013979219,
+4,random_forest,P-JUS-CKGL__mean,fitted impurity importance,,0.01876875601326408,
+4,random_forest,ESTADO-SDV-P__mean,fitted impurity importance,,0.00129508802317653,
+4,random_forest,ESTADO-W1__mean,fitted impurity importance,,0.04905131601538154,
+4,random_forest,ESTADO-XO__mean,fitted impurity importance,,0.00010400178811764342,
+4,random_forest,ESTADO-W2__mean,fitted impurity importance,,0.010276147490235471,
+4,random_forest,T-TPT__std,fitted impurity importance,,0.009158476469650928,
+4,random_forest,P-TPT__std,fitted impurity importance,,0.030160866193192745,
+4,random_forest,P-ANULAR__std,fitted impurity importance,,0.0032311175829567887,
+4,random_forest,P-PDG__std,fitted impurity importance,,0.002570093985421608,
+4,random_forest,P-MON-CKP__std,fitted impurity importance,,0.04864593380966092,
+4,random_forest,P-JUS-CKGL__std,fitted impurity importance,,0.004184911019619838,
+4,random_forest,ESTADO-SDV-P__std,fitted impurity importance,,4.748898878503131e-06,
+4,random_forest,ESTADO-W1__std,fitted impurity importance,,7.046000818426289e-07,
+4,random_forest,ESTADO-XO__std,fitted impurity importance,,2.672564558549783e-07,
+4,random_forest,ESTADO-W2__std,fitted impurity importance,,3.2451623721255556e-07,
+4,random_forest,T-TPT__min,fitted impurity importance,,0.05087782478087375,
+4,random_forest,P-TPT__min,fitted impurity importance,,0.04250890563542529,
+4,random_forest,P-ANULAR__min,fitted impurity importance,,0.026213831331182574,
+4,random_forest,P-PDG__min,fitted impurity importance,,0.011412533741039989,
+4,random_forest,P-MON-CKP__min,fitted impurity importance,,0.01700428525283802,
+4,random_forest,P-JUS-CKGL__min,fitted impurity importance,,0.013964412272179372,
+4,random_forest,ESTADO-SDV-P__min,fitted impurity importance,,0.000313062138649141,
+4,random_forest,ESTADO-W1__min,fitted impurity importance,,0.043717448698815005,
+4,random_forest,ESTADO-XO__min,fitted impurity importance,,0.00010270325149477865,
+4,random_forest,ESTADO-W2__min,fitted impurity importance,,0.012896586327320075,
+4,random_forest,T-TPT__max,fitted impurity importance,,0.05775141298428654,
+4,random_forest,P-TPT__max,fitted impurity importance,,0.029282435102883614,
+4,random_forest,P-ANULAR__max,fitted impurity importance,,0.027835530815560852,
+4,random_forest,P-PDG__max,fitted impurity importance,,0.00787751570433273,
+4,random_forest,P-MON-CKP__max,fitted impurity importance,,0.024281621941478492,
+4,random_forest,P-JUS-CKGL__max,fitted impurity importance,,0.015183727222732132,
+4,random_forest,ESTADO-SDV-P__max,fitted impurity importance,,0.0009483288271978407,
+4,random_forest,ESTADO-W1__max,fitted impurity importance,,0.024307453442173745,
+4,random_forest,ESTADO-XO__max,fitted impurity importance,,5.772238403358858e-05,
+4,random_forest,ESTADO-W2__max,fitted impurity importance,,0.004846644912393288,
+4,random_forest,T-TPT__last,fitted impurity importance,,0.052911668041649235,
+4,random_forest,P-TPT__last,fitted impurity importance,,0.03258136660431342,
+4,random_forest,P-ANULAR__last,fitted impurity importance,,0.03182158154396812,
+4,random_forest,P-PDG__last,fitted impurity importance,,0.008228788488926518,
+4,random_forest,P-MON-CKP__last,fitted impurity importance,,0.010319228633708624,
+4,random_forest,P-JUS-CKGL__last,fitted impurity importance,,0.014384644818866454,
+4,random_forest,ESTADO-SDV-P__last,fitted impurity importance,,0.0008491959432872563,
+4,random_forest,ESTADO-W1__last,fitted impurity importance,,0.016378985360927984,
+4,random_forest,ESTADO-XO__last,fitted impurity importance,,9.16966166262516e-05,
+4,random_forest,ESTADO-W2__last,fitted impurity importance,,0.008454882477775415,
+4,random_forest,T-TPT__delta,fitted impurity importance,,0.0017659609996308974,
+4,random_forest,P-TPT__delta,fitted impurity importance,,0.0012660249254110713,
+4,random_forest,P-ANULAR__delta,fitted impurity importance,,0.0006466182959340207,
+4,random_forest,P-PDG__delta,fitted impurity importance,,0.0008299510106555948,
+4,random_forest,P-MON-CKP__delta,fitted impurity importance,,0.005830095459879516,
+4,random_forest,P-JUS-CKGL__delta,fitted impurity importance,,0.0022725287653073815,
+4,random_forest,ESTADO-SDV-P__delta,fitted impurity importance,,7.485489997735475e-07,
+4,random_forest,ESTADO-W1__delta,fitted impurity importance,,0.0,
+4,random_forest,ESTADO-XO__delta,fitted impurity importance,,0.0,
+4,random_forest,ESTADO-W2__delta,fitted impurity importance,,1.3858891928494995e-07,
+4,random_forest,T-TPT__missing,fitted impurity importance,,0.0013170405980501912,
+4,random_forest,P-TPT__missing,fitted impurity importance,,0.0006276573766778211,
+4,random_forest,P-ANULAR__missing,fitted impurity importance,,0.0012851780481089809,
+4,random_forest,P-PDG__missing,fitted impurity importance,,0.0024302586252642503,
+4,random_forest,P-MON-CKP__missing,fitted impurity importance,,0.009760007299739155,
+4,random_forest,P-JUS-CKGL__missing,fitted impurity importance,,0.0016394824812853866,
+4,random_forest,ESTADO-SDV-P__missing,fitted impurity importance,,0.006832582738206758,
+4,random_forest,ESTADO-W1__missing,fitted impurity importance,,0.007685981242437452,
+4,random_forest,ESTADO-XO__missing,fitted impurity importance,,0.009859382753144899,
+4,random_forest,ESTADO-W2__missing,fitted impurity importance,,0.009198123020904204,
+4,hist_gradient_boosting,T-TPT__mean,held-out permutation AP decrease,1500.0,0.00025037033537178566,0.00040951607735206785
+4,hist_gradient_boosting,P-TPT__mean,held-out permutation AP decrease,1500.0,-0.009622243999518776,0.0014246488842571403
+4,hist_gradient_boosting,P-ANULAR__mean,held-out permutation AP decrease,1500.0,-0.0082785693908633,0.0004948078970931635
+4,hist_gradient_boosting,P-PDG__mean,held-out permutation AP decrease,1500.0,0.003610120251340998,0.0001844893981417517
+4,hist_gradient_boosting,P-MON-CKP__mean,held-out permutation AP decrease,1500.0,-0.0025323215559946988,0.00021353009576785542
+4,hist_gradient_boosting,P-JUS-CKGL__mean,held-out permutation AP decrease,1500.0,0.007446730068205287,0.0027592752680238863
+4,hist_gradient_boosting,ESTADO-SDV-P__mean,held-out permutation AP decrease,1500.0,-0.004463725436550381,0.0007211565443600021
+4,hist_gradient_boosting,ESTADO-W1__mean,held-out permutation AP decrease,1500.0,0.013762201211007352,0.00017241890789054803
+4,hist_gradient_boosting,ESTADO-XO__mean,held-out permutation AP decrease,1500.0,3.1469522148386275e-05,1.825792503185042e-05
+4,hist_gradient_boosting,ESTADO-W2__mean,held-out permutation AP decrease,1500.0,0.002567572278289798,0.0001557361992375328
+4,hist_gradient_boosting,T-TPT__std,held-out permutation AP decrease,1500.0,-0.0021363037990380085,0.0004262455731351422
+4,hist_gradient_boosting,P-TPT__std,held-out permutation AP decrease,1500.0,-0.006384541837027524,0.00037103202091814946
+4,hist_gradient_boosting,P-ANULAR__std,held-out permutation AP decrease,1500.0,0.002221688710743963,0.0006309518179516416
+4,hist_gradient_boosting,P-PDG__std,held-out permutation AP decrease,1500.0,0.00030752627616292827,0.00021370097498762952
+4,hist_gradient_boosting,P-MON-CKP__std,held-out permutation AP decrease,1500.0,0.00855648967895184,0.0005012116745151118
+4,hist_gradient_boosting,P-JUS-CKGL__std,held-out permutation AP decrease,1500.0,0.015647850358263327,0.0007971655963341373
+4,hist_gradient_boosting,ESTADO-SDV-P__std,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W1__std,held-out permutation AP decrease,1500.0,-0.00027367344797413207,0.00021168405695359827
+4,hist_gradient_boosting,ESTADO-XO__std,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W2__std,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,T-TPT__min,held-out permutation AP decrease,1500.0,0.008815643157218056,0.00019900438178954705
+4,hist_gradient_boosting,P-TPT__min,held-out permutation AP decrease,1500.0,-0.012980672032363028,0.00045125159122999525
+4,hist_gradient_boosting,P-ANULAR__min,held-out permutation AP decrease,1500.0,-0.018750513132188062,0.0003952173192576791
+4,hist_gradient_boosting,P-PDG__min,held-out permutation AP decrease,1500.0,0.00015360694183907952,0.00020582405185742836
+4,hist_gradient_boosting,P-MON-CKP__min,held-out permutation AP decrease,1500.0,-0.0058311291681232835,0.0008347463676224298
+4,hist_gradient_boosting,P-JUS-CKGL__min,held-out permutation AP decrease,1500.0,0.0009062405979665122,0.0014855941290068397
+4,hist_gradient_boosting,ESTADO-SDV-P__min,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W1__min,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-XO__min,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W2__min,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,T-TPT__max,held-out permutation AP decrease,1500.0,0.014965970834551368,0.001298182815661797
+4,hist_gradient_boosting,P-TPT__max,held-out permutation AP decrease,1500.0,-0.008661654321009071,0.0008727381591216998
+4,hist_gradient_boosting,P-ANULAR__max,held-out permutation AP decrease,1500.0,0.03762974477805697,0.0021338551306407383
+4,hist_gradient_boosting,P-PDG__max,held-out permutation AP decrease,1500.0,-0.013968035735940132,0.0005807730994952798
+4,hist_gradient_boosting,P-MON-CKP__max,held-out permutation AP decrease,1500.0,-0.01241597675550049,0.001265575329160551
+4,hist_gradient_boosting,P-JUS-CKGL__max,held-out permutation AP decrease,1500.0,-0.0007285120783817045,0.00038752985101592197
+4,hist_gradient_boosting,ESTADO-SDV-P__max,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W1__max,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-XO__max,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W2__max,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,T-TPT__last,held-out permutation AP decrease,1500.0,0.013948033478375477,5.260058574019233e-05
+4,hist_gradient_boosting,P-TPT__last,held-out permutation AP decrease,1500.0,-0.0158142535507112,0.0009111801040365686
+4,hist_gradient_boosting,P-ANULAR__last,held-out permutation AP decrease,1500.0,-0.004339973985939771,0.0010705286414594006
+4,hist_gradient_boosting,P-PDG__last,held-out permutation AP decrease,1500.0,-0.0009869469350617943,7.823947208829285e-06
+4,hist_gradient_boosting,P-MON-CKP__last,held-out permutation AP decrease,1500.0,-0.0014909551635218232,0.00019883935329922942
+4,hist_gradient_boosting,P-JUS-CKGL__last,held-out permutation AP decrease,1500.0,0.001041231085849914,0.000564731595324941
+4,hist_gradient_boosting,ESTADO-SDV-P__last,held-out permutation AP decrease,1500.0,-0.0008878710739524953,0.00010184726451190063
+4,hist_gradient_boosting,ESTADO-W1__last,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-XO__last,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W2__last,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,T-TPT__delta,held-out permutation AP decrease,1500.0,8.502207062194289e-05,1.825804278349219e-05
+4,hist_gradient_boosting,P-TPT__delta,held-out permutation AP decrease,1500.0,-0.0006462315381171591,0.00024895262875734847
+4,hist_gradient_boosting,P-ANULAR__delta,held-out permutation AP decrease,1500.0,-0.0002047238418720343,0.000377533437275146
+4,hist_gradient_boosting,P-PDG__delta,held-out permutation AP decrease,1500.0,0.0002599845229061537,0.0002978497577726391
+4,hist_gradient_boosting,P-MON-CKP__delta,held-out permutation AP decrease,1500.0,-0.0009438016413700345,0.00016861691858544026
+4,hist_gradient_boosting,P-JUS-CKGL__delta,held-out permutation AP decrease,1500.0,0.0002233989681560966,0.0002697367300260045
+4,hist_gradient_boosting,ESTADO-SDV-P__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W1__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-XO__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,ESTADO-W2__delta,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,T-TPT__missing,held-out permutation AP decrease,1500.0,0.0059936485318475285,0.000907694507475354
+4,hist_gradient_boosting,P-TPT__missing,held-out permutation AP decrease,1500.0,-0.009820489992855175,0.0011459202307146366
+4,hist_gradient_boosting,P-ANULAR__missing,held-out permutation AP decrease,1500.0,-0.0022477475003675473,0.00038489928477886126
+4,hist_gradient_boosting,P-PDG__missing,held-out permutation AP decrease,1500.0,0.000863220841222534,9.4993304089519e-05
+4,hist_gradient_boosting,P-MON-CKP__missing,held-out permutation AP decrease,1500.0,0.0,0.0
+4,hist_gradient_boosting,P-JUS-CKGL__missing,held-out permutation AP decrease,1500.0,-0.0001085699272773688,1.5101012253992963e-05
+4,hist_gradient_boosting,ESTADO-SDV-P__missing,held-out permutation AP decrease,1500.0,-0.00020305355943717185,0.00013067198983296446
+4,hist_gradient_boosting,ESTADO-W1__missing,held-out permutation AP decrease,1500.0,0.0012799069446116085,0.000882852175378257
+4,hist_gradient_boosting,ESTADO-XO__missing,held-out permutation AP decrease,1500.0,0.0038530582951271097,7.190425638042841e-05
+4,hist_gradient_boosting,ESTADO-W2__missing,held-out permutation AP decrease,1500.0,-0.0003366682365145146,2.564540069360799e-06

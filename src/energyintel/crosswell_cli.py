@@ -9,8 +9,12 @@ from energyintel.features import settings
 
 def add_parser(commands):
     research = commands.add_parser("crosswell", help="v0.2.0 retrospective study")
-    research.add_argument("stage", choices=("audit", "prepare", "overlap", "core", "ablation", "report"))
+    research.add_argument("stage", choices=("audit", "prepare", "overlap", "core", "ablation", "report",
+                                            "explain", "replay"))
     research.add_argument("--fold", type=int, choices=(1, 2, 3, 4))
+    research.add_argument("--instance", help="Official dataset-relative Parquet path for replay")
+    research.add_argument("--well", help="Anonymized well ID for replay")
+    research.add_argument("--strategy", choices=("T0", "T1", "T2", "T3"), default="T1")
 
 
 def locate_run(project, results, name, hashes):
@@ -68,6 +72,14 @@ def crosswell_command(args):
         from energyintel.crosswell_report import build
 
         build(project, raw, reports, run, cache, plan, audit, rows, cfg)
+        return
+    if args.stage in {"explain", "replay"}:
+        from energyintel.crosswell_replay import explain, replay
+
+        if args.stage == "explain":
+            explain(raw, cache, run, plan, cfg, reports)
+        else:
+            print(replay(raw, run, plan, cfg, reports, args.instance, args.well, args.strategy))
         return
     folds = [args.fold] if args.fold else [item["id"] for item in plan["folds"]]
     configs = CORE if args.stage == "core" else ABLATIONS

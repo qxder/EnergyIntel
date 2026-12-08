@@ -135,6 +135,16 @@ def paired(wells, cfg):
     return pd.DataFrame(comparisons)
 
 
+def slice_metrics(labels, scores, threshold):
+    if np.any(labels >= 0):
+        return binary_metrics(labels, scores, threshold)
+    counts = ("labeled_windows", "positive_windows", "negative_windows",
+              "predicted_positive_windows", "tn", "fp", "fn", "tp")
+    rates = ("precision", "recall", "f1", "balanced_accuracy", "accuracy",
+             "false_positive_rate", "false_negative_rate", "pr_auc", "average_precision", "roc_auc")
+    return {**dict.fromkeys(counts, 0), **dict.fromkeys(rates), "unlabeled_windows": len(labels)}
+
+
 def stratified_ablation(groups, reports):
     well_slices, event_slices = [], []
     for (window, model, mode, strategy), paths in sorted(groups.items()):
@@ -147,7 +157,7 @@ def stratified_ablation(groups, reports):
             for well, frame in trace.groupby("well"):
                 for name, mask in (("at_most_25", frame["missing"].le(.25)), ("above_25", frame["missing"].gt(.25))):
                     p = frame[mask]
-                    v = binary_metrics(p["label"].to_numpy(), p["score"].to_numpy(), threshold)
+                    v = slice_metrics(p["label"].to_numpy(), p["score"].to_numpy(), threshold)
                     prevalence = safe_ratio(v["positive_windows"], v["labeled_windows"])
                     ap = v["average_precision"]
                     well_slices.append({**label, "well": well, "slice": name, **v, "prevalence": prevalence,
@@ -276,12 +286,14 @@ def cases(project, raw, reports, run, cfg):
     scored = pd.read_parquet(project / "results/v0.2.0/alarm-traces.parquet")
     _, phase_map, _ = read_config(raw)
     out = []
-    for well, succeeded in (("WELL-00010", True), ("WELL-00001", False),
-                            ("WELL-00024", False), ("WELL-00020", True)):
+    carried = detail.loc[detail["primary_reason"].eq("C")].iloc[0]
+    for well, succeeded, carried_case in (("WELL-00010", True, False), ("WELL-00001", False, False),
+                            ("WELL-00024", False, False), ("WELL-00020", True, False),
+                            (carried["well"], False, True)):
         matches = detail[(detail["well"] == well) & (detail["strict"] == succeeded)]
         if well == "WELL-00001" and (matches["primary_reason"] == "C").any():
             matches = matches[matches["primary_reason"] == "C"]
-        item = matches.iloc[0]
+        item = carried if carried_case else matches.iloc[0]
         path = item["instance"]
         start = pd.Timestamp(item["onset"])
         upper = max(start + pd.Timedelta(minutes=20), pd.Timestamp(item["first_positive_alarm"]) + pd.Timedelta(minutes=5)
@@ -314,8 +326,9 @@ def cases(project, raw, reports, run, cfg):
             policies = read_json(folder / "calibration.json")["policies"]
             t = found[found["timestamp"].between(left, right)]
             axs[3].plot(t["timestamp"], t["score"], label="Outer-held-out percentile")
-            for policy in ("T0", "T1", "T3"):
-                axs[3].axhline(policies[policy]["threshold"], linestyle="--", label=policy)
+            for policy, color, style in (("T0", "#6a7581", "--"), ("T1", "#a35935", "--"),
+                                         ("T3", "#817446", ":")):
+                axs[3].axhline(policies[policy]["threshold"], color=color, linestyle=style, label=policy)
             break
         axs[3].legend(loc="best", ncol=2, fontsize=7)
         axs[3].set_ylabel("Normal percentile")
@@ -324,7 +337,7 @@ def cases(project, raw, reports, run, cfg):
         fig.suptitle(f"{well} | event {item['event']} | historical research")
         fig.autofmt_xdate()
         fig.tight_layout()
-        name = f"case-{well}.png"
+        name = f"case-carried-{well}.png" if carried_case else f"case-{well}.png"
         fig.savefig(reports / "figures" / name, dpi=145)
         plt.close(fig)
         out.append(f"- [{well}](figures/{name})，事件 {item['event']}，"
@@ -438,7 +451,7 @@ def build(project, raw, reports, run, cache, plan, audit, rows, cfg):
 - **RQ7**　40 井的折外结果中存在零命中井，单一集合的事件微平均会放大多事件井的作用。
 - **RQ8**　仅用缺失率的 M2 提供数据采集模式的可预测性对照。两模型的差值和缺失正类比例见消融结果。 [缺失模式消融](missingness-ablation.md)
 - **RQ9**　真实井的测点、工况和分布存在差异。按正常、过渡、稳态阶段比较主要压力与温度，距离与逐井性能关系属于描述关联。 [分布偏移](distribution-shift.md)
-- **RQ10**　Robust Z 的 T0、T1、T3 等权严格召回依次为 {baseline['macro']:.1%}、{chosen['macro']:.1%}、{hys['macro']:.1%}，对应正常窗占用为 {baseline['occupancy']:.1%}、{chosen['occupancy']:.1%}、{hys['occupancy']:.1%}。在外层同时满足两个预算的折数依次为 {int(baseline['folds_meet_primary_burden'])}、{int(chosen['folds_meet_primary_burden'])}、{int(hys['folds_meet_primary_burden'])}。各井配对差异与可行性取决于具体模型和预算。 [阈值校准](threshold-calibration.md)
+- **RQ10**　同一 Robust Z 评分下，T0、T1、T3 等权严格召回依次为 {baseline['macro']:.1%}、{chosen['macro']:.1%}、{hys['macro']:.1%}，对应正常窗占用为 {baseline['occupancy']:.1%}、{chosen['occupancy']:.1%}、{hys['occupancy']:.1%}。在外层同时满足两个预算的折数依次为 {int(baseline['folds_meet_primary_burden'])}、{int(chosen['folds_meet_primary_burden'])}、{int(hys['folds_meet_primary_burden'])}。该对照直接衡量报警工作点，逐窗评分的 AP 保持固定。 [阈值校准](threshold-calibration.md)
 
 同井文件重叠的数值一致性通过原始逐秒测量核实。物理时间去重作为时长敏感性，事件仍按文件定义。 [重叠分析](overlap-analysis.md) · [跨井物理秒统计](crosswell-physical-time.csv)
 

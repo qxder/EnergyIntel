@@ -2,6 +2,28 @@
 
 EnergyIntel 使用 Petrobras 发布的 3W Dataset 2.0.0 研究海上油井异常检测。这是独立学习与研究项目，与 Petrobras 无官方合作关系。
 
+## v0.2.0 跨井泛化
+
+使用既有 v0.1.0 制品，从仓库根目录执行。首折通过后可运行全体外折，已验证的配置会复用。
+
+```powershell
+$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
+uv sync --locked --python 3.12
+uv run --locked energyintel crosswell audit
+uv run --locked energyintel crosswell overlap
+uv run --locked energyintel crosswell prepare
+uv run --locked energyintel crosswell core --fold 1
+uv run --locked energyintel crosswell core
+uv run --locked energyintel crosswell ablation
+uv run --locked energyintel crosswell report
+uv run --locked energyintel crosswell explain
+uv run --locked energyintel crosswell replay --well WELL-00010 --strategy T3
+```
+
+[v0.2.0 验收](docs/validation-v0.2.0.md) · [跨井研究](reports/v0.2.0/research-report.md) · [冻结协议](experiments/v0.2.0/PROTOCOL.md) · [面试练习](docs/interview-guide.zh-CN.md)
+
+## v0.1.0 基线复现
+
 在 Windows PowerShell 中运行下列命令。uv 环境和缓存保留在项目所在磁盘。
 
 ```powershell

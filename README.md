@@ -4,6 +4,22 @@ EnergyIntel studies offshore well anomalies in public industrial time series. It
 
 [中文使用说明](README.zh-CN.md) · [Current progress](PROGRESS.md)
 
+## v0.2.0 cross-well study
+
+The retrospective study uses four outer well-group folds and three inner folds, with an audit of the frozen v0.1.0 predictions, missingness ablations and alarm calibration. Run from the repository root with the existing 3W files, v0.1.0 prepared features and historical result cache.
+
+```powershell
+uv run --locked energyintel crosswell audit
+uv run --locked energyintel crosswell overlap
+uv run --locked energyintel crosswell prepare
+uv run --locked energyintel crosswell core --fold 1
+uv run --locked energyintel crosswell core
+uv run --locked energyintel crosswell ablation
+uv run --locked energyintel crosswell report
+```
+
+[Cross-well report](reports/v0.2.0/research-report.md) · [Validation](docs/validation-v0.2.0.md)
+
 ## Reproduce the data check on Windows
 
 ```powershell

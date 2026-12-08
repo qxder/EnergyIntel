@@ -6,7 +6,7 @@ from energyintel.crosswell import Scored, choose, columns_for, intersections
 from energyintel.crosswell_alarm import alarm_state
 from energyintel.crosswell_data import group_components, make_groups, overlap_pair, verify_folds
 from energyintel.crosswell_diagnostics import sweep
-from energyintel.crosswell_report import bootstrap
+from energyintel.crosswell_report import bootstrap, slice_metrics
 
 
 def row(well, event=1, fingerprint=None):
@@ -87,3 +87,45 @@ def test_bootstrap_excludes_undefined_wells():
     v = [0.0, 1.0, None, float("nan")]
     res = bootstrap(v, 42, 4000)
     assert res == {"n": 2, "mean": .5, "low": 0.0, "high": 1.0}
+
+
+def test_package_version_bump_reuses_only_matching_frozen_run(tmp_path):
+    import hashlib
+
+    from energyintel.crosswell_cli import locate_run
+    from energyintel.data import write_json
+
+    lock = b'[[package]]\nname = "energyintel"\nversion = "0.2.0"\n'
+    (tmp_path / "uv.lock").write_bytes(lock)
+    new_hashes = {"protocol.toml": "example", "uv.lock": hashlib.sha256(lock).hexdigest()}
+    old_lock = lock.replace(b"0.2.0", b"0.1.0")
+    old_hashes = {**new_hashes, "uv.lock": hashlib.sha256(old_lock).hexdigest()}
+    previous_name = hashlib.sha256(str(old_hashes).encode()).hexdigest()[:16]
+    results = tmp_path / "results"
+    previous = results / previous_name
+    write_json(previous / "run.json", {"hashes": old_hashes})
+    assert locate_run(tmp_path, results, "new", new_hashes) == previous
+    assert locate_run(tmp_path, results, "new", {**new_hashes, "protocol.toml": "different"}) == results / "new"
+
+
+def test_missingness_slice_with_only_unknown_labels_is_undefined():
+    v = slice_metrics(np.array([-1, -1]), np.array([.2, .5]), .4)
+    assert v["labeled_windows"] == 0 and v["unlabeled_windows"] == 2
+    assert v["average_precision"] is None and v["recall"] is None
+
+
+def test_replay_scores_ignore_labels_and_future_sensor_values():
+    from sklearn.impute import SimpleImputer
+
+    from energyintel.crosswell_replay import causal_scores
+    from energyintel.experiments import RobustZ
+
+    raw = pd.DataFrame({"timestamp": pd.date_range("2020-01-01", periods=330, freq="s"),
+                        "P-A": np.arange(330, dtype=float), "class": 0})
+    fit_frame = pd.DataFrame({"P-A__mean": [0., 1., 2.]})
+    imputer = SimpleImputer().fit(fit_frame)
+    frozen = {"columns": ["P-A__mean"], "imputer": imputer, "model": RobustZ().fit(fit_frame.to_numpy())}
+    baseline = causal_scores(raw, frozen, {"step": 30})[1][0]
+    raw.loc[300:, "P-A"] += 1000
+    raw["class"] = 106
+    assert causal_scores(raw, frozen, {"step": 30})[1][0] == baseline

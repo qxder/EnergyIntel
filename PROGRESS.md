@@ -19,6 +19,13 @@
 - Robust Z T1 在各折内层均找到可行候选。外层有两折的正常新误报率超过预冻结的 0.3 次/小时，校准约束的跨井迁移需要单独评价。
 - 数据和分区缓存已完成，使用 Python 本地环境即可继续执行 `energyintel crosswell ablation` 和 `energyintel crosswell report`。
 
+## v0.2.0 交付
+
+- 48 个折、模型和特征配置及 96 个策略评价已冻结。模型、预测和折内校准保存在 `results/v0.2.0/3a141b78a8ca8cc3/`。
+- 300 秒 Robust Z T1 的等权井严格检出为 65.1%，正常占用 2.62%，但预算只在 2/4 外折同时满足。 [研究报告](reports/v0.2.0/research-report.md) · [验收记录](docs/validation-v0.2.0.md)
+- 28 项本地测试通过。已做五个真实案例的贡献分析，以及 WELL-00010 的 T3 历史回放，重算分数和报警轨迹与已有折外预测一致。
+- 恢复入口见 [中文 README](README.zh-CN.md)。使用已有数据时，`crosswell core` 和 `crosswell ablation` 会重用已完成的配置，`crosswell report` 重建汇总。
+
 ## Phase 0 已通过
 
 - 当前分支为 `feature/industrial-anomaly-baseline`，沿用已有本地分支。起点提交为 `29706ff`。
